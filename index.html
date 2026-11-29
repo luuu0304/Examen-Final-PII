@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Simulacro interactivo y guía de estudio para el Examen Final de Proyectos Informáticos I (Ingeniería en Informática)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232457d6'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='bold' fill='white'%3EPI%3C/text%3E%3C/svg%3E" />
+  <title>Proyectos Informáticos I — Simulacro y Guía de Examen Final</title>
+  <style>
+    :root {
+      --bg-app: #f4f6fb;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #eef2f9;
+      --bg-elevated: #f8fafd;
+      --bg-accent-soft: #e8effd;
+      --bg-success-soft: #e7f6ee;
+      --bg-warning-soft: #fef4e6;
+      --bg-purple-soft: #f2ebfb;
+
+      --text-primary: #131c2e;
+      --text-secondary: #43516c;
+      --text-muted: #697792;
+
+      --border-subtle: #dbe2ef;
+      --border-strong: #bcc8de;
+
+      --accent: #2457d6;
+      --accent-hover: #1b44ad;
+      --accent-contrast: #ffffff;
+
+      --success: #147a4b;
+      --warning: #b8620a;
+      --danger: #c93535;
+      --purple: #6b38b8;
+
+      --shadow-sm: 0 2px 6px rgba(19, 28, 46, 0.05);
+      --shadow-md: 0 8px 24px rgba(19, 28, 46, 0.08);
+
+      /* SVG Palette */
+      --svg-bg: #f9fbff;
+      --svg-card: #ffffff;
+      --svg-card-alt: #edf3ff;
+      --svg-card-warm: #fff6e9;
+      --svg-card-green: #eaf8f0;
+      --svg-card-purple: #f4edff;
+      --svg-stroke: #345498;
+      --svg-stroke-muted: #7a8fb8;
+      --svg-accent: #2457d6;
+      --svg-text: #131c2e;
+      --svg-subtext: #475672;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0d1320;
+      --bg-surface: #151e30;
+      --bg-surface-alt: #1d2940;
+      --bg-elevated: #192438;
+      --bg-accent-soft: #1b2f59;
+      --bg-success-soft: #123326;
+      --bg-warning-soft: #382711;
+      --bg-purple-soft: #2a1d45;
+
+      --text-primary: #edf2fb;
+      --text-secondary: #b4c2dc;
+      --text-muted: #8495b5;
+
+      --border-subtle: #263552;
+      --border-strong: #384d75;
+
+      --accent: #5b8def;
+      --accent-hover: #7aa3f5;
+      --accent-contrast: #0b1220;
+
+      --success: #45c486;
+      --warning: #f5a547;
+      --danger: #f06a6a;
+      --purple: #b58df7;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+
+      /* SVG Palette Dark */
+      --svg-bg: #111929;
+      --svg-card: #19253b;
+      --svg-card-alt: #1f3257;
+      --svg-card-warm: #332615;
+      --svg-card-green: #143227;
+      --svg-card-purple: #291e43;
+      --svg-stroke: #6e95e6;
+      --svg-stroke-muted: #58709e;
+      --svg-accent: #6e99f2;
+      --svg-text: #eef3fc;
+      --svg-subtext: #b3c2de;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--bg-surface-alt);
+      padding: 0.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      gap: 0.25rem;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.16s ease;
+    }
+
+    .mode-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Simulacro Control Panel & Timer */
+    .sim-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    @media (max-width: 840px) {
+      .sim-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sim-intro h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .sim-note {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      background: var(--bg-surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 0.65rem 0 0.95rem;
+    }
+
+    .sim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.58rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .btn-outline-accent {
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-outline-accent:hover {
+      border-color: var(--accent);
+    }
+
+    /* Timer Box */
+    .timer-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .timer-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    .timer-display.running {
+      color: var(--accent);
+    }
+
+    .timer-display.warning {
+      color: var(--warning);
+    }
+
+    .timer-display.expired {
+      color: var(--danger);
+    }
+
+    .timer-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .timer-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .q-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease;
+    }
+
+    .q-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-num {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .badge-unit {
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .badge-graph-yes {
+      background: var(--bg-purple-soft);
+      color: var(--purple);
+      border: 1px solid transparent;
+    }
+
+    .badge-graph-no {
+      background: var(--bg-surface-alt);
+      color: var(--text-muted);
+    }
+
+    .q-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .q-prompt {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    /* Quick Notes Collapsible */
+    .quick-notes {
+      margin-bottom: 0.95rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .quick-notes summary {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quick-notes summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .quick-notes summary::after {
+      content: "▾";
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: transform 0.15s ease;
+    }
+
+    .quick-notes[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .quick-notes-body {
+      padding: 0 0.85rem 0.85rem;
+    }
+
+    .quick-notes textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.6rem 0.75rem;
+      line-height: 1.5;
+    }
+
+    .quick-notes textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    /* Rubric / Correction Panel */
+    .rubric-panel {
+      display: none;
+      margin-top: 1rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-subtle);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .rubric-panel.open {
+      display: block;
+    }
+
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .rubric-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+
+    .info-box.concepts-box {
+      border-left: 3px solid var(--success);
+    }
+
+    .info-box.structure-box {
+      border-left: 3px solid var(--accent);
+    }
+
+    .info-box h4 {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .concepts-box h4 {
+      color: var(--success);
+    }
+
+    .structure-box h4 {
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 0.24rem;
+      accent-color: var(--success);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .structure-list {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .structure-list li {
+      line-height: 1.45;
+    }
+
+    .answer-box {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .answer-box h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .answer-box p {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      line-height: 1.68;
+    }
+
+    /* Model Answer Sub-toggle in Simulacro */
+    .model-answer-details {
+      margin-top: 0.75rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .model-answer-details summary {
+      padding: 0.6rem 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .model-answer-details p {
+      padding: 0 0.95rem 0.9rem;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    /* SVG Container */
+    .diagram-wrapper {
+      margin-top: 0.9rem;
+      background: var(--svg-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .diagram-wrapper svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Repaso Filter Toolbar */
+    .repaso-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 0.9rem 0.65rem 2.35rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .results-counter {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .unit-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .unit-pill {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .unit-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .unit-pill.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media print {
+      .topbar, .sim-actions, .timer-buttons, .repaso-toolbar {
+        display: none !important;
+      }
+      .rubric-panel {
+        display: block !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">PI</div>
+        <div class="brand-text">
+          <h1>Proyectos Informáticos I</h1>
+          <p>Preparación de Examen Final · Ingeniería en Informática</p>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <nav class="mode-tabs" role="tablist" aria-label="Modos de estudio">
+          <button
+            type="button"
+            class="mode-tab active"
+            id="tab-simulacro"
+            role="tab"
+            aria-selected="true"
+            onclick="switchMode('simulacro')"
+          >
+            🎯 Modo Simulacro (4 al azar)
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            id="tab-repaso"
+            role="tab"
+            aria-selected="false"
+            onclick="switchMode('repaso')"
+          >
+            📚 Modo Repaso / Lectura (10)
+          </button>
+        </nav>
+
+        <button
+          type="button"
+          class="theme-btn"
+          id="theme-toggle"
+          title="Cambiar entre modo claro y oscuro"
+          aria-label="Cambiar entre modo claro y oscuro"
+          onclick="toggleTheme()"
+        >
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- MODO 1: SIMULACRO -->
+    <section id="view-simulacro" class="view-section active" aria-labelledby="tab-simulacro">
+      <div class="sim-hero">
+        <div class="sim-intro">
+          <h2>Simulacro de Examen Final (4 preguntas)</h2>
+          <div class="sim-note">
+            <strong>💡 Metodología recomendada:</strong> Respondé cada consigna <strong>en hoja de papel o desarrollando la explicación mentalmente</strong>, incluyendo el dibujo a mano cuando la tarjeta indique <em>«Lleva gráfico»</em>. Al terminar, desplegá la pauta de corrección para autoevaluar si incluiste todos los conceptos clave y la estructura esperada.
+          </div>
+          <div class="sim-actions">
+            <button type="button" class="btn btn-primary" onclick="generateExam()">
+              🎲 Generar 4 preguntas al azar
+            </button>
+            <button type="button" class="btn btn-secondary" id="toggle-all-rubrics-btn" onclick="toggleAllRubrics()">
+              👁️ Mostrar todas las pautas
+            </button>
+          </div>
+        </div>
+
+        <div class="timer-card" aria-live="polite">
+          <span class="timer-label">Tiempo de referencia (2 horas)</span>
+          <div class="timer-display" id="timer-display">120:00</div>
+          <div class="timer-buttons">
+            <button type="button" class="btn btn-primary" id="timer-start-btn" onclick="toggleTimer()">
+              ▶ Iniciar
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetTimer()">
+              ↺ Reiniciar
+            </button>
+          </div>
+          <span class="timer-status" id="timer-status">Listo para comenzar</span>
+        </div>
+      </div>
+
+      <div id="simulacro-cards" class="questions-list"></div>
+    </section>
+
+    <!-- MODO 2: REPASO / LECTURA -->
+    <section id="view-repaso" class="view-section" aria-labelledby="tab-repaso">
+      <div class="repaso-toolbar">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Buscar por concepto, teoría, autor o palabra clave (ej. Porter, certidumbre, McGregor, validez)..."
+              oninput="renderRepaso()"
+            />
+          </div>
+          <span class="results-counter" id="repaso-counter">Mostrando 10 de 10 preguntas</span>
+        </div>
+
+        <div class="unit-pills" id="unit-filters" role="group" aria-label="Filtrar por unidad"></div>
+      </div>
+
+      <div id="repaso-cards" class="questions-list"></div>
+    </section>
+
+    <footer>
+      Proyectos Informáticos I · Banco completo de 10 preguntas de examen final con pautas de corrección y esquemas vectoriales integrados.
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // GRÁFICOS VECTORIALES (SVG LIMPIOS Y ADAPTATIVOS A MODO CLARO / OSCURO)
+    // =========================================================================
+    function getDiagramSVG(diagramKey, prefix = "svg") {
+      switch (diagramKey) {
+        case "porter_fuerzas":
+          return `
+          <svg viewBox="0 0 840 450" role="img" aria-label="Diagrama de las 5 Fuerzas de Porter">
+            <defs>
+              <marker id="${prefix}-arr-porter" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
+              </marker>
+            </defs>
+
+            <!-- Fuerza 3: Arriba -->
+            <rect x="255" y="18" width="330" height="84" rx="12" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="420" y="48" text-anchor="middle" fill="var(--svg-accent)" font-size="12" font-weight="700">FUERZA 3</text>
+            <text x="420" y="70" text-anchor="middle" fill="var(--svg-text)" font-size="14.5" font-weight="700">Amenaza de nuevos competidores</text>
+            <text x="420" y="90" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">(Barreras de entrada al sector)</text>
+
+            <!-- Fuerza 2: Izquierda -->
+            <rect x="18" y="172" width="225" height="106" rx="12" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="130" y="202" text-anchor="middle" fill="var(--svg-accent)" font-size="12" font-weight="700">FUERZA 2</text>
+            <text x="130" y="224" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Poder de negociación</text>
+            <text x="130" y="243" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">de proveedores</text>
+            <text x="130" y="263" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Precios y calidad de insumos)</text>
+
+            <!-- Fuerza 5: Centro -->
+            <rect x="285" y="162" width="270" height="126" rx="14" fill="var(--svg-card-alt)" stroke="var(--svg-accent)" stroke-width="2.6"/>
+            <text x="420" y="195" text-anchor="middle" fill="var(--svg-accent)" font-size="12.5" font-weight="800">FUERZA 5 · NÚCLEO CENTRAL</text>
+            <text x="420" y="221" text-anchor="middle" fill="var(--svg-text)" font-size="15.5" font-weight="800">Rivalidad entre</text>
+            <text x="420" y="242" text-anchor="middle" fill="var(--svg-text)" font-size="15.5" font-weight="800">competidores existentes</text>
+            <text x="420" y="268" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">Determina el atractivo de la industria</text>
+
+            <!-- Fuerza 1: Derecha -->
+            <rect x="597" y="172" width="225" height="106" rx="12" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="710" y="202" text-anchor="middle" fill="var(--svg-accent)" font-size="12" font-weight="700">FUERZA 1</text>
+            <text x="710" y="224" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Poder de negociación</text>
+            <text x="710" y="243" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">de clientes</text>
+            <text x="710" y="263" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Exigencia de precio / calidad)</text>
+
+            <!-- Fuerza 4: Abajo -->
+            <rect x="255" y="348" width="330" height="84" rx="12" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="420" y="378" text-anchor="middle" fill="var(--svg-accent)" font-size="12" font-weight="700">FUERZA 4</text>
+            <text x="420" y="400" text-anchor="middle" fill="var(--svg-text)" font-size="14.5" font-weight="700">Amenaza de productos sustitutos</text>
+            <text x="420" y="420" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">(Alternativas que cumplen función similar)</text>
+
+            <!-- Flechas convergentes al centro -->
+            <line x1="420" y1="102" x2="420" y2="156" stroke="var(--svg-accent)" stroke-width="2.5" marker-end="url(#${prefix}-arr-porter)" />
+            <line x1="420" y1="348" x2="420" y2="294" stroke="var(--svg-accent)" stroke-width="2.5" marker-end="url(#${prefix}-arr-porter)" />
+            <line x1="243" y1="225" x2="279" y2="225" stroke="var(--svg-accent)" stroke-width="2.5" marker-end="url(#${prefix}-arr-porter)" />
+            <line x1="597" y1="225" x2="561" y2="225" stroke="var(--svg-accent)" stroke-width="2.5" marker-end="url(#${prefix}-arr-porter)" />
+          </svg>`;
+
+        case "cadena_valor":
+          return `
+          <svg viewBox="0 0 880 410" role="img" aria-label="Diagrama de la Cadena de Valor de Porter">
+            <!-- Etiqueta lateral Actividades de Soporte -->
+            <rect x="14" y="24" width="36" height="168" rx="6" fill="var(--svg-card-purple)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text transform="translate(37, 108) rotate(-90)" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">ACTIVIDADES DE SOPORTE</text>
+
+            <!-- 4 Franjas horizontales de Soporte -->
+            <g stroke="var(--svg-stroke)" stroke-width="1.6">
+              <rect x="60" y="24" width="665" height="42" fill="var(--svg-card-purple)"/>
+              <rect x="60" y="66" width="665" height="42" fill="var(--svg-card)"/>
+              <rect x="60" y="108" width="665" height="42" fill="var(--svg-card-purple)"/>
+              <rect x="60" y="150" width="665" height="42" fill="var(--svg-card)"/>
+            </g>
+            <g fill="var(--svg-text)" font-size="13.5" font-weight="700">
+              <text x="392" y="50" text-anchor="middle">Infraestructura de la empresa</text>
+              <text x="392" y="92" text-anchor="middle">Gestión de Recursos Humanos</text>
+              <text x="392" y="134" text-anchor="middle">Desarrollo de tecnología</text>
+              <text x="392" y="176" text-anchor="middle">Compras</text>
+            </g>
+
+            <!-- 5 Bloques secuenciales inferiores de Actividades Primarias -->
+            <g stroke="var(--svg-stroke)" stroke-width="1.6">
+              <rect x="60" y="192" width="133" height="156" fill="var(--svg-card-alt)"/>
+              <rect x="193" y="192" width="133" height="156" fill="var(--svg-card)"/>
+              <rect x="326" y="192" width="133" height="156" fill="var(--svg-card-alt)"/>
+              <rect x="459" y="192" width="133" height="156" fill="var(--svg-card)"/>
+              <rect x="592" y="192" width="133" height="156" fill="var(--svg-card-alt)"/>
+            </g>
+
+            <g fill="var(--svg-text)" font-size="13.5" font-weight="700" text-anchor="middle">
+              <text x="126.5" y="264">Logística</text>
+              <text x="126.5" y="283">de entrada</text>
+
+              <text x="259.5" y="274">Operaciones</text>
+
+              <text x="392.5" y="264">Logística</text>
+              <text x="392.5" y="283">de salida</text>
+
+              <text x="525.5" y="264">Marketing</text>
+              <text x="525.5" y="283">y ventas</text>
+
+              <text x="658.5" y="274">Servicio</text>
+            </g>
+
+            <!-- Barra inferior etiqueta Actividades Primarias -->
+            <rect x="60" y="358" width="665" height="32" rx="6" fill="var(--svg-card-alt)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="392.5" y="379" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">ACTIVIDADES PRIMARIAS (Secuencia de valor →)</text>
+
+            <!-- Flecha / Punta derecha de MARGEN -->
+            <polygon points="725,24 862,186 725,348" fill="var(--svg-card-green)" stroke="var(--svg-accent)" stroke-width="2.4" stroke-linejoin="round"/>
+            <text transform="translate(772, 188) rotate(50)" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="800" letter-spacing="1.5">MARGEN</text>
+            <text transform="translate(751, 202) rotate(50)" text-anchor="middle" fill="var(--svg-subtext)" font-size="10.5" font-weight="600">Valor pagado − Costos</text>
+          </svg>`;
+
+        case "decisiones_jerarquia":
+          return `
+          <svg viewBox="0 0 860 390" role="img" aria-label="Relación entre jerarquía organizacional, naturaleza de problemas y decisiones programadas y no programadas">
+            <defs>
+              <marker id="${prefix}-arr-dec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-stroke)" />
+              </marker>
+            </defs>
+
+            <!-- Títulos superiores -->
+            <text x="145" y="30" text-anchor="middle" fill="var(--svg-accent)" font-size="13" font-weight="800">JERARQUÍA ORGANIZACIONAL</text>
+            <text x="435" y="30" text-anchor="middle" fill="var(--svg-accent)" font-size="13" font-weight="800">NATURALEZA DE LOS PROBLEMAS</text>
+            <text x="720" y="30" text-anchor="middle" fill="var(--svg-accent)" font-size="13" font-weight="800">TIPO DE DECISIONES</text>
+
+            <!-- Columna 1: Pirámide organizacional -->
+            <!-- Nivel Superior -->
+            <polygon points="145,55 198,148 92,148" fill="var(--svg-card-purple)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="145" y="122" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Nivel</text>
+            <text x="145" y="138" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Superior</text>
+
+            <!-- Nivel Intermedio -->
+            <polygon points="92,148 198,148 232,248 58,248" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="145" y="196" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Nivel</text>
+            <text x="145" y="214" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Intermedio</text>
+
+            <!-- Nivel Inferior -->
+            <polygon points="58,248 232,248 268,350 22,350" fill="var(--svg-card-alt)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="145" y="298" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Nivel Inferior</text>
+            <text x="145" y="317" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Operativo / Supervisión)</text>
+
+            <!-- Columna 2: Problemas (División diagonal de transición gradual) -->
+            <polygon points="325,55 545,55 325,350" fill="var(--svg-card-warm)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <polygon points="545,55 545,350 325,350" fill="var(--svg-card-green)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="398" y="112" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="800">No estructurados</text>
+            <text x="402" y="132" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Inéditos, complejos,</text>
+            <text x="402" y="147" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">ambiguos)</text>
+
+            <text x="472" y="296" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="800">Estructurados</text>
+            <text x="472" y="316" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Rutinarios, claros,</text>
+            <text x="472" y="331" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">repetitivos)</text>
+
+            <!-- Columna 3: Decisiones (División diagonal de transición gradual) -->
+            <polygon points="610,55 830,55 610,350" fill="var(--svg-card-purple)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <polygon points="830,55 830,350 610,350" fill="var(--svg-card-alt)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="684" y="108" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">Decisiones</text>
+            <text x="684" y="126" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">no programadas</text>
+            <text x="684" y="146" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Análisis a medida)</text>
+
+            <text x="756" y="286" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">Decisiones</text>
+            <text x="756" y="304" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">programadas</text>
+            <text x="756" y="324" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Reglas / procedimientos)</text>
+
+            <!-- Flechas conectoras horizontales -->
+            <line x1="205" y1="108" x2="316" y2="108" stroke="var(--svg-stroke)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#${prefix}-arr-dec)"/>
+            <line x1="552" y1="108" x2="601" y2="108" stroke="var(--svg-stroke)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#${prefix}-arr-dec)"/>
+
+            <line x1="268" y1="305" x2="316" y2="305" stroke="var(--svg-stroke)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#${prefix}-arr-dec)"/>
+            <line x1="552" y1="305" x2="601" y2="305" stroke="var(--svg-stroke)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#${prefix}-arr-dec)"/>
+          </svg>`;
+
+        case "carrera_profesional":
+          return `
+          <svg viewBox="0 0 860 660" role="img" aria-label="Diagrama de flujo de Estrategia de Carrera Profesional">
+            <defs>
+              <marker id="${prefix}-arr-car" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
+              </marker>
+              <marker id="${prefix}-arr-car-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-stroke)" />
+              </marker>
+            </defs>
+
+            <!-- 1. Perfil personal -->
+            <rect x="290" y="16" width="280" height="44" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="430" y="43" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">1. Perfil personal</text>
+            <line x1="430" y1="60" x2="430" y2="84" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-car)"/>
+
+            <!-- 2. Metas personales y profesionales a largo plazo -->
+            <rect x="245" y="90" width="370" height="48" rx="9" fill="var(--svg-card-alt)" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="430" y="119" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">2. Metas personales y profesionales a largo plazo</text>
+
+            <!-- Ramificación hacia análisis externo (izq) e interno (der) -->
+            <rect x="50" y="172" width="275" height="62" rx="9" fill="var(--svg-card-warm)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="187.5" y="199" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Condiciones del entorno:</text>
+            <text x="187.5" y="218" text-anchor="middle" fill="var(--svg-subtext)" font-size="12.5">Amenazas y oportunidades</text>
+
+            <rect x="535" y="172" width="275" height="62" rx="9" fill="var(--svg-card-green)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="672.5" y="199" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Diagnóstico personal:</text>
+            <text x="672.5" y="218" text-anchor="middle" fill="var(--svg-subtext)" font-size="12.5">Fortalezas y debilidades personales</text>
+
+            <!-- Líneas de ramificación y convergencia -->
+            <line x1="430" y1="138" x2="430" y2="258" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-car)"/>
+            <path d="M 350 138 L 187.5 138 L 187.5 166" fill="none" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#${prefix}-arr-car)"/>
+            <path d="M 510 138 L 672.5 138 L 672.5 166" fill="none" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#${prefix}-arr-car)"/>
+            <path d="M 187.5 234 L 187.5 288 L 284 288" fill="none" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#${prefix}-arr-car)"/>
+            <path d="M 672.5 234 L 672.5 288 L 576 288" fill="none" stroke="var(--svg-accent)" stroke-width="1.8" marker-end="url(#${prefix}-arr-car)"/>
+
+            <!-- 3. Opciones profesionales -->
+            <rect x="290" y="265" width="280" height="46" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="430" y="293" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">3. Opciones profesionales</text>
+            <line x1="430" y1="311" x2="430" y2="338" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-car)"/>
+
+            <!-- 4. Prueba de congruencia y elecciones estratégicas -->
+            <rect x="235" y="344" width="390" height="48" rx="9" fill="var(--svg-card-alt)" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="430" y="373" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">4. Prueba de congruencia y elecciones estratégicas</text>
+            <line x1="430" y1="392" x2="430" y2="419" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-car)"/>
+
+            <!-- 5. Objetivos y planes de acción a corto plazo -->
+            <rect x="205" y="425" width="450" height="54" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="430" y="448" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">5. Objetivos y planes de acción para desarrollar</text>
+            <text x="430" y="467" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">profesionales a corto plazo</text>
+            <line x1="430" y1="479" x2="430" y2="506" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-car)"/>
+
+            <!-- 6. Planes de contingencia -->
+            <rect x="290" y="512" width="280" height="46" rx="9" fill="var(--svg-card-warm)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="430" y="540" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">6. Planes de contingencia</text>
+            <line x1="430" y1="558" x2="430" y2="585" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-car)"/>
+
+            <!-- 7. Instrumentación del plan -->
+            <rect x="225" y="591" width="410" height="50" rx="9" fill="var(--svg-card-green)" stroke="var(--svg-accent)" stroke-width="2.2"/>
+            <text x="430" y="621" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">7. Instrumentación del plan de desarrollo profesional</text>
+
+            <!-- Lazo lateral derecho: Supervisión del progreso y Realimentación -->
+            <rect x="708" y="395" width="136" height="92" rx="9" fill="var(--svg-card-purple)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="776" y="427" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Supervisión</text>
+            <text x="776" y="445" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">del progreso</text>
+            <text x="776" y="470" text-anchor="middle" fill="var(--svg-accent)" font-size="12" font-weight="700">↺ Realimentación</text>
+
+            <path d="M 635 616 L 776 616 L 776 487" fill="none" stroke="var(--svg-stroke)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#${prefix}-arr-car-ret)"/>
+            <path d="M 776 395 L 776 114 L 621 114" fill="none" stroke="var(--svg-stroke)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#${prefix}-arr-car-ret)"/>
+            <line x1="708" y1="452" x2="661" y2="452" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#${prefix}-arr-car-ret)"/>
+          </svg>`;
+
+        case "ruta_meta":
+          return `
+          <svg viewBox="0 0 880 390" role="img" aria-label="Diagrama del Enfoque de la Ruta-Meta para la eficacia del liderazgo">
+            <defs>
+              <marker id="${prefix}-arr-rm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
+              </marker>
+            </defs>
+
+            <!-- Arriba: Características de los subordinados -->
+            <rect x="275" y="20" width="250" height="72" rx="11" fill="var(--svg-card-warm)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="400" y="51" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">Características de</text>
+            <text x="400" y="71" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">los subordinados</text>
+
+            <!-- Izquierda: Funciones del líder -->
+            <rect x="20" y="148" width="205" height="94" rx="11" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="122.5" y="179" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Funciones del líder</text>
+            <text x="122.5" y="201" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">Aclarar metas, guiar la</text>
+            <text x="122.5" y="218" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">ruta y quitar obstáculos</text>
+
+            <!-- Centro: Conducta del líder -->
+            <rect x="270" y="132" width="260" height="126" rx="13" fill="var(--svg-card-alt)" stroke="var(--svg-accent)" stroke-width="2.5"/>
+            <text x="400" y="162" text-anchor="middle" fill="var(--svg-accent)" font-size="14.5" font-weight="800">Conducta del líder</text>
+            <text x="400" y="185" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">• Instrumental (directivo)</text>
+            <text x="400" y="204" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">• De apoyo</text>
+            <text x="400" y="223" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">• Participativo</text>
+            <text x="400" y="242" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">• Orientado al logro</text>
+
+            <!-- Abajo: Condiciones de trabajo -->
+            <rect x="275" y="298" width="250" height="72" rx="11" fill="var(--svg-card-purple)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="400" y="330" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">Condiciones</text>
+            <text x="400" y="350" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">de trabajo</text>
+
+            <!-- Derecha 1: Subordinados motivados -->
+            <rect x="572" y="153" width="132" height="84" rx="11" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="638" y="191" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">Subordinados</text>
+            <text x="638" y="211" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">motivados</text>
+
+            <!-- Derecha 2: Organización eficaz -->
+            <rect x="742" y="153" width="122" height="84" rx="11" fill="var(--svg-card-green)" stroke="var(--svg-accent)" stroke-width="2.4"/>
+            <text x="803" y="191" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">Organización</text>
+            <text x="803" y="211" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">eficaz</text>
+
+            <!-- Flechas causales -->
+            <line x1="225" y1="195" x2="264" y2="195" stroke="var(--svg-accent)" stroke-width="2.4" marker-end="url(#${prefix}-arr-rm)"/>
+            <line x1="400" y1="92" x2="400" y2="126" stroke="var(--svg-accent)" stroke-width="2.4" marker-end="url(#${prefix}-arr-rm)"/>
+            <line x1="400" y1="298" x2="400" y2="264" stroke="var(--svg-accent)" stroke-width="2.4" marker-end="url(#${prefix}-arr-rm)"/>
+            <line x1="530" y1="195" x2="566" y2="195" stroke="var(--svg-accent)" stroke-width="2.4" marker-end="url(#${prefix}-arr-rm)"/>
+            <line x1="704" y1="195" x2="736" y2="195" stroke="var(--svg-accent)" stroke-width="2.4" marker-end="url(#${prefix}-arr-rm)"/>
+          </svg>`;
+
+        default:
+          return "";
+      }
+    }
+
+    // =========================================================================
+    // BANCO EXACTO DE LAS 10 PREGUNTAS DE EXAMEN FINAL
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      {
+        id: 1,
+        unit: "Unidad 2: Planeación",
+        title: "Fuerzas de Porter (y estrategias genéricas)",
+        prompt: "Desarrolle el modelo de las cinco fuerzas competitivas de Michael Porter para el análisis de la industria, explique cómo interactúan entre sí, mencione las estrategias genéricas derivadas y realice el gráfico correspondiente.",
+        hasGraph: true,
+        diagramKey: "porter_fuerzas",
+        diagramTitle: "Diagrama de las 5 Fuerzas Competitivas de Porter",
+        answer: "El modelo de Michael Porter analiza el atractivo de una industria y el posicionamiento de la empresa frente a cinco fuerzas competitivas. La rivalidad entre competidores existentes se intensifica o atenúa según la interacción de las otras cuatro: el poder de negociación de clientes (capacidad para exigir menor precio o mayor calidad), el poder de negociación de proveedores (capacidad para subir precios o reducir calidad/insumos), la amenaza de nuevos entrantes (condicionada por barreras de entrada) y la amenaza de productos o servicios sustitutos (alternativas externas que cumplen una función similar). A partir de este análisis, Porter plantea tres estrategias genéricas: liderazgo en costos (estructura de costos más baja que los rivales), diferenciación (ofrecer algo percibido como único en la industria) y enfoque (concentrarse en un segmento específico de clientes o mercado).",
+        keyConcepts: [
+          "Atractivo de la industria y posición competitiva de la compañía.",
+          "Las 5 fuerzas: rivalidad entre competidores existentes (al centro), poder de negociación de clientes (Fuerza 1), poder de negociación de proveedores (Fuerza 2), amenaza de nuevos competidores (Fuerza 3) y amenaza de productos sustitutos (Fuerza 4).",
+          "Las 3 estrategias genéricas: liderazgo en costos, diferenciación y enfoque."
+        ],
+        structure: [
+          "Propósito del análisis industrial según Michael Porter.",
+          "Explicación de las 5 fuerzas competitivas centradas en la rivalidad entre competidores existentes.",
+          "Breve definición de las 3 estrategias genéricas + dibujo del gráfico de las 5 fuerzas."
+        ]
+      },
+      {
+        id: 2,
+        unit: "Unidad 2: Planeación",
+        title: "Cadena de Valor",
+        prompt: "Explique qué es la Cadena de Valor de Porter, cuál es su finalidad estratégica, cómo se clasifican sus actividades, qué representa el margen e incluya su representación gráfica.",
+        hasGraph: true,
+        diagramKey: "cadena_valor",
+        diagramTitle: "Esquema de la Cadena de Valor de Porter",
+        answer: "Es una herramienta estratégica que descompone a la empresa en actividades interrelacionadas para identificar dónde se crea valor y dónde pueden construirse ventajas competitivas. Las actividades primarias participan directamente en la creación física, venta, entrega y soporte posventa del producto o servicio, mientras que las actividades de soporte respaldan a las primarias y entre sí. El margen representa la diferencia entre el valor total que el cliente está dispuesto a pagar y el costo total de ejecutar dichas actividades.",
+        keyConcepts: [
+          "Herramienta estratégica para hallar ventaja competitiva e identificar dónde se crea valor.",
+          "Actividades primarias: secuencia operativa, comercial y posventa (Logística de entrada, Operaciones, Logística de salida, Marketing y ventas, Servicio).",
+          "Actividades de soporte: apoyo transversal (Infraestructura de la empresa, Gestión de RR.HH., Desarrollo de tecnología, Compras).",
+          "Margen: diferencia entre el valor total que el cliente está dispuesto a pagar y el costo total de ejecutar las actividades."
+        ],
+        structure: [
+          "Definición y objetivo estratégico de la Cadena de Valor.",
+          "Diferencia y enumeración de actividades primarias y actividades de soporte.",
+          "Explicación de qué representa el margen + dibujo del gráfico de la cadena de valor."
+        ]
+      },
+      {
+        id: 3,
+        unit: "Unidad 2: Planeación",
+        title: "Importancia y limitaciones de la toma de decisiones racional",
+        prompt: "Analice la importancia y las limitaciones de la toma de decisiones racional. Explique el desarrollo de alternativas, el concepto de factor limitante y los enfoques para evaluar y seleccionar alternativas.",
+        hasGraph: false,
+        diagramKey: null,
+        diagramTitle: null,
+        answer: "La toma de decisiones racional busca alcanzar metas seleccionando el curso de acción más efectivo tras analizar alternativas bajo circunstancias y limitaciones dadas. Es clave porque ordena la elección frente a objetivos, pero tiene limitaciones: rara vez se pueden identificar o analizar todas las alternativas posibles (especialmente en situaciones novedosas), nadie puede modificar el pasado y toda decisión se proyecta hacia un futuro con incertidumbre. En el desarrollo de alternativas, la investigación y el sentido común ayudan a generar opciones, aunque un exceso puede dificultar evaluarlas; el factor limitante es lo que obstruye el logro de una meta y permite filtrar solo las alternativas viables para superarlo. Al evaluar alternativas y elegir, los gerentes se apoyan en tres enfoques: experiencia, experimentación e investigación y análisis.",
+        keyConcepts: [
+          "Búsqueda racional de metas analizando alternativas bajo circunstancias y restricciones dadas.",
+          "Limitaciones de la racionalidad: imposibilidad de ver/analizar todas las opciones, pasado inmodificable y futuro con incertidumbre.",
+          "Desarrollo de alternativas (investigación y sentido común) y problema del exceso de opciones.",
+          "Factor limitante: aquello que obstruye el logro de una meta y permite acotar/filtrar las alternativas viables.",
+          "Los 3 enfoques para evaluar y elegir alternativas: experiencia, experimentación e investigación y análisis."
+        ],
+        structure: [
+          "Importancia y limitaciones de la toma de decisiones racional.",
+          "Desarrollo de alternativas y rol clave del factor limitante.",
+          "Evaluación y explicación de los tres enfoques de selección (experiencia, experimentación, investigación y análisis)."
+        ]
+      },
+      {
+        id: 4,
+        unit: "Unidad 2: Planeación",
+        title: "Decisiones programadas y no programadas",
+        prompt: "Diferencie las decisiones programadas de las no programadas, relacionándolas con el tipo de problemas que resuelven y los niveles jerárquicos de la organización. Acompañe con el esquema gráfico correspondiente.",
+        hasGraph: true,
+        diagramKey: "decisiones_jerarquia",
+        diagramTitle: "Naturaleza de los problemas y tipos de decisiones en la jerarquía organizacional",
+        answer: "Las decisiones programadas se aplican a problemas estructurados, rutinarios y repetitivos, resolviéndose mediante reglas, políticas o procedimientos preestablecidos (más frecuentes en niveles inferiores). Las decisiones no programadas se requieren ante problemas inéditos, mal definidos, complejos o no recurrentes, que exigen un análisis y tratamiento particular (más habituales en niveles superiores).",
+        keyConcepts: [
+          "Decisiones programadas: aplicadas a problemas estructurados, rutinarios y repetitivos mediante reglas, políticas o procedimientos.",
+          "Decisiones no programadas: aplicadas a problemas no estructurados, inéditos, complejos o no recurrentes que requieren tratamiento específico.",
+          "Distribución en la jerarquía organizacional: predominio de programadas en niveles inferiores y de no programadas en niveles superiores (con transición gradual)."
+        ],
+        structure: [
+          "Definición y características de las decisiones programadas.",
+          "Definición y características de las decisiones no programadas.",
+          "Relación con los niveles organizacionales y la estructura del problema + gráfico comparativo."
+        ]
+      },
+      {
+        id: 5,
+        unit: "Unidad 2: Planeación",
+        title: "Decisiones en condiciones de certidumbre, incertidumbre y riesgo",
+        prompt: "Compare la toma de decisiones bajo condiciones de certidumbre, riesgo e incertidumbre según la disponibilidad de información y la previsibilidad de los resultados.",
+        hasGraph: false,
+        diagramKey: null,
+        diagramTitle: null,
+        answer: "En condiciones de certidumbre se conoce con seguridad los resultados y las relaciones causa-efecto gracias a información confiable. En condiciones de riesgo la información es real pero incompleta, por lo que no hay certeza total, pero sí es posible estimar probabilidades objetivas de los resultados para tomar mejores decisiones. En condiciones de incertidumbre hay escasez de datos confiables, inseguridad sobre si cambiará la situación o cómo interactuarán las variables, lo que dificulta asignar probabilidades o evaluar resultados.",
+        keyConcepts: [
+          "Certidumbre: seguridad sobre los resultados, información confiable y relación causa-efecto conocida.",
+          "Riesgo: información real pero incompleta; permite estimar probabilidades objetivas de los resultados.",
+          "Incertidumbre: escasez de datos confiables e inseguridad sobre cambios del entorno e interacción de variables (dificulta asignar probabilidades)."
+        ],
+        structure: [
+          "Presentar el escenario de certidumbre (información confiable y certeza causa-efecto).",
+          "Presentar el escenario de riesgo (datos reales pero incompletos y uso de probabilidades objetivas).",
+          "Presentar el escenario de incertidumbre (falta de datos confiables e imprevisibilidad de variables), contrastando los tres niveles."
+        ]
+      },
+      {
+        id: 6,
+        unit: "Unidad 3: Organización",
+        title: "División organizacional, ámbitos estrechos y amplios (y factores de efectividad)",
+        prompt: "Explique en qué consiste la división organizacional, compare las estructuras con ámbitos de administración estrechos y amplios (ventajas y desventajas) y mencione los factores que determinan un ámbito efectivo.",
+        hasGraph: false,
+        diagramKey: null,
+        diagramTitle: null,
+        answer: "La división organizacional consiste en agrupar actividades y asignarlas a departamentos o áreas sobre las que un gerente ejerce autoridad para ejecutar tareas. Los ámbitos estrechos generan estructuras más altas (con más niveles jerárquicos) y supervisión cercana, con desventajas como mayores costos, mayor distancia de comunicación y riesgo de intromisión excesiva del superior. Los ámbitos amplios generan estructuras más horizontales (menos niveles) y exigen mayor delegación y políticas claras, con el riesgo de sobrecargar al gerente o perder control. Que un ámbito sea efectivo depende de factores como la capacitación y madurez de los subordinados, claridad de autoridad y tareas, planes precisos, comunicación eficaz y ritmo de cambio.",
+        keyConcepts: [
+          "División organizacional / departamentalización y autoridad del gerente sobre un área específica.",
+          "Ámbitos estrechos: más niveles jerárquicos (estructura alta), supervisión estricta; desventajas de mayores costos, distancia comunicacional e intromisión del superior.",
+          "Ámbitos amplios: menos niveles jerárquicos (estructura plana/horizontal), exige delegación y políticas claras; riesgo de sobrecarga gerencial o pérdida de control.",
+          "Factores de efectividad del ámbito: capacitación/madurez de subordinados, claridad de autoridad y tareas, planes precisos, comunicación eficaz y ritmo de cambio."
+        ],
+        structure: [
+          "Concepto de división organizacional (departamentalización y autoridad).",
+          "Comparación entre ámbitos estrechos y ámbitos amplios (estructura resultante, ventajas y riesgos/desventajas).",
+          "Factores contingentes que determinan la efectividad del ámbito de control."
+        ]
+      },
+      {
+        id: 7,
+        unit: "Unidad 4: Integración de personal",
+        title: "Proceso de selección, técnicas e instrumentos",
+        prompt: "Defina el proceso de selección de personal, explique los requisitos de validez y confiabilidad de la información y describa sus principales técnicas e instrumentos.",
+        hasGraph: false,
+        diagramKey: null,
+        diagramTitle: null,
+        answer: "Es el proceso de elegir, entre los candidatos reclutados, a quienes mejor cumplan los requisitos del puesto para aportar a los objetivos organizacionales. Para que sea útil, la información debe tener validez (medir realmente lo que debe medir y predecir el desempeño en el cargo) y confiabilidad (precisión y consistencia de los resultados ante mediciones repetidas en condiciones similares). Entre sus técnicas e instrumentos principales están: entrevistas (estructuradas, semiestructuradas y no estructuradas), exámenes o pruebas (inteligencia, pericia/aptitud, vocacionales, personalidad) y centros de evaluación (assessment centers, que simulan situaciones gerenciales reales observadas por evaluadores para estimar cómo actuará el candidato).",
+        keyConcepts: [
+          "Elección del candidato más adecuado frente a los requisitos del puesto y objetivos organizacionales.",
+          "Validez (medir lo que corresponde y predecir desempeño) y confiabilidad (precisión y consistencia en mediciones repetidas).",
+          "Técnicas e instrumentos: entrevistas (estructuradas, semiestructuradas, no estructuradas), pruebas/exámenes (inteligencia, aptitud/pericia, vocacionales, personalidad) y centros de evaluación (assessment centers)."
+        ],
+        structure: [
+          "Propósito del proceso de selección dentro de la integración de personal.",
+          "Condiciones de calidad de los instrumentos: diferencia entre validez y confiabilidad.",
+          "Desarrollo de las técnicas e instrumentos principales (entrevistas, pruebas y centros de evaluación)."
+        ]
+      },
+      {
+        id: 8,
+        unit: "Unidad 4: Integración de personal",
+        title: "Estrategia de carrera profesional",
+        prompt: "Explique cómo se formula una estrategia de carrera profesional aplicando la planeación estratégica individual y represente gráficamente todas las etapas del proceso.",
+        hasGraph: true,
+        diagramKey: "carrera_profesional",
+        diagramTitle: "Formulación de la Estrategia de Carrera Profesional",
+        answer: "Consiste en aplicar la lógica de la planeación estratégica al desarrollo profesional individual. Parte del autoconocimiento (perfil personal, fortalezas y debilidades) y del análisis del entorno (oportunidades y amenazas) para definir metas a largo plazo y evaluar opciones profesionales. Luego se realiza una prueba de congruencia para elegir el rumbo, se bajan objetivos y planes de acción a corto plazo junto con planes de contingencia, se instrumenta el plan y se aplica supervisión del progreso y realimentación continua para ajustarlo.",
+        keyConcepts: [
+          "Aplicación de la planeación estratégica a la trayectoria profesional individual.",
+          "Diagnóstico interno (perfil personal, fortalezas y debilidades) y análisis externo (amenazas y oportunidades del entorno).",
+          "Metas a largo plazo, evaluación de opciones profesionales, prueba de congruencia y elecciones estratégicas.",
+          "Objetivos y planes de acción a corto plazo, planes de contingencia e instrumentación del plan.",
+          "Supervisión continua del progreso y realimentación."
+        ],
+        structure: [
+          "Idea central: planeación estratégica aplicada al desarrollo profesional individual.",
+          "Secuencia de etapas desde el perfil, metas y diagnóstico FODA personal hasta las opciones y prueba de congruencia.",
+          "Bajada a corto plazo, planes de contingencia, instrumentación y lazo de supervisión/realimentación + gráfico del flujo."
+        ]
+      },
+      {
+        id: 9,
+        unit: "Unidad 5: Dirección",
+        title: "Motivación – Teoría X y Teoría Y (de McGregor)",
+        prompt: "Defina el concepto de motivación y desarrolle los supuestos de la Teoría X y la Teoría Y de Douglas McGregor, contrastando ambas visiones gerenciales.",
+        hasGraph: false,
+        diagramKey: null,
+        diagramTitle: null,
+        answer: "La motivación son los impulsos, deseos, necesidades y fuerzas internas o externas que llevan a las personas a actuar de determinada manera. McGregor formuló la Teoría X y la Teoría Y como dos conjuntos de supuestos gerenciales sobre la naturaleza humana que condicionan el estilo de conducción. La Teoría X adopta una postura pesimista y rígida: asume que a las personas por lo general les disgusta el trabajo, evitan responsabilidades y necesitan control externo, dirección estricta, presión o amenaza de castigo para rendir. La Teoría Y adopta una postura optimista y participativa: asume que el esfuerzo físico y mental en el trabajo es natural, que las personas pueden ejercer autodirección y autocontrol si están comprometidas con las metas, buscar responsabilidad y aportar creatividad para resolver problemas.",
+        keyConcepts: [
+          "Definición de motivación: impulsos, deseos, necesidades y fuerzas que mueven a las personas a actuar.",
+          "Teorías X e Y como conjuntos de supuestos gerenciales sobre la naturaleza humana.",
+          "Teoría X: visión pesimista/rígida; disgusto por el trabajo, evasión de responsabilidad y necesidad de control externo o coerción.",
+          "Teoría Y: visión optimista/flexible; el esfuerzo en el trabajo es natural, capacidad de autodirección y autocontrol, búsqueda de responsabilidad y creatividad."
+        ],
+        structure: [
+          "Definición general de motivación.",
+          "Qué representan los modelos X e Y formulados por Douglas McGregor.",
+          "Contraste ordenado entre los supuestos de la Teoría X y los de la Teoría Y."
+        ]
+      },
+      {
+        id: 10,
+        unit: "Unidad 5: Dirección",
+        title: "Enfoque de la ruta-meta (a la eficacia del liderazgo)",
+        prompt: "Explique el enfoque de la ruta-meta para la eficacia del liderazgo, sus factores condicionantes, los cuatro comportamientos del líder y realice el esquema gráfico del modelo.",
+        hasGraph: true,
+        diagramKey: "ruta_meta",
+        diagramTitle: "Esquema del Enfoque de la Ruta-Meta",
+        answer: "Plantea que la función principal del líder es aclarar y fijar metas junto con los subordinados, ayudarlos a encontrar el camino más claro para alcanzarlas (\"la ruta\") y remover obstáculos, ajustando su estilo a las características de las personas y al entorno/condiciones de trabajo. Distingue cuatro comportamientos de liderazgo: liderazgo instrumental (o directivo) (dar pautas claras y estructurar tareas), liderazgo de apoyo (atender necesidades y bienestar del grupo), liderazgo participativo (consultar y considerar aportes de los subordinados al decidir) y liderazgo orientado al logro (fijar metas exigentes y confiar en el alto desempeño).",
+        keyConcepts: [
+          "Rol central del líder: aclarar metas, facilitar el camino (la ruta) y remover obstáculos.",
+          "Adaptación del estilo según las características de los subordinados y las condiciones de trabajo para lograr subordinados motivados y una organización eficaz.",
+          "Los 4 comportamientos del líder: instrumental (directivo), de apoyo, participativo y orientado al logro."
+        ],
+        structure: [
+          "Función principal del líder según la teoría de la ruta-meta.",
+          "Relación causal entre funciones, características de subordinados y condiciones de trabajo hacia la motivación y eficacia organizacional.",
+          "Descripción de los cuatro comportamientos de liderazgo + dibujo del esquema."
+        ]
+      }
+    ];
+
+    const UNITS = [
+      "Todas",
+      "Unidad 2: Planeación",
+      "Unidad 3: Organización",
+      "Unidad 4: Integración de personal",
+      "Unidad 5: Dirección"
+    ];
+
+    // =========================================================================
+    // ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    let currentExamQuestions = [];
+    let selectedUnitFilter = "Todas";
+
+    // Estado del Temporizador (120 minutos = 7200 segundos)
+    const INITIAL_SECONDS = 120 * 60;
+    let remainingSeconds = INITIAL_SECONDS;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    // =========================================================================
+    // TEMA CLARO / OSCURO
+    // =========================================================================
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("pi1_theme");
+      } catch (e) {
+        saved = null;
+      }
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      applyTheme(theme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("theme-toggle");
+      btn.textContent = theme === "dark" ? "☀️" : "🌙";
+      try {
+        localStorage.setItem("pi1_theme", theme);
+      } catch (e) {
+        // Ignorar si el navegador bloquea almacenamiento local
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN ENTRE MODOS
+    // =========================================================================
+    function switchMode(mode) {
+      const isSim = mode === "simulacro";
+
+      document.getElementById("tab-simulacro").classList.toggle("active", isSim);
+      document.getElementById("tab-simulacro").setAttribute("aria-selected", String(isSim));
+
+      document.getElementById("tab-repaso").classList.toggle("active", !isSim);
+      document.getElementById("tab-repaso").setAttribute("aria-selected", String(!isSim));
+
+      document.getElementById("view-simulacro").classList.toggle("active", isSim);
+      document.getElementById("view-repaso").classList.toggle("active", !isSim);
+    }
+
+    // =========================================================================
+    // TEMPORIZADOR DE 120:00 MINUTOS
+    // =========================================================================
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timer-display");
+      const startBtn = document.getElementById("timer-start-btn");
+      const status = document.getElementById("timer-status");
+
+      display.textContent = formatTime(remainingSeconds);
+      display.classList.remove("running", "warning", "expired");
+
+      if (remainingSeconds === 0) {
+        display.classList.add("expired");
+        startBtn.textContent = "▶ Iniciar";
+        status.textContent = "¡Tiempo cumplido! Revisá tus respuestas con las pautas.";
+      } else if (isTimerRunning) {
+        display.classList.add(remainingSeconds <= 15 * 60 ? "warning" : "running");
+        startBtn.textContent = "⏸ Pausar";
+        status.textContent = remainingSeconds <= 15 * 60
+          ? "Últimos minutos del simulacro"
+          : "Simulacro en curso — escribí o razoná tus respuestas";
+      } else {
+        startBtn.textContent = remainingSeconds < INITIAL_SECONDS ? "▶ Reanudar" : "▶ Iniciar";
+        status.textContent = remainingSeconds < INITIAL_SECONDS ? "Temporizador en pausa" : "Listo para comenzar";
+      }
+    }
+
+    function toggleTimer() {
+      if (remainingSeconds === 0) {
+        remainingSeconds = INITIAL_SECONDS;
+      }
+
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        isTimerRunning = false;
+      } else {
+        isTimerRunning = true;
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerUI();
+          }
+          if (remainingSeconds === 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            isTimerRunning = false;
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      isTimerRunning = false;
+      remainingSeconds = INITIAL_SECONDS;
+      updateTimerUI();
+    }
+
+    // =========================================================================
+    // SELECCIÓN ALEATORIA BALANCEADA DE 4 PREGUNTAS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickBalancedRandomFour() {
+      // Procura variedad entre unidades limitando a máximo 2 preguntas de una misma unidad
+      // (así siempre aparecen al menos 3 unidades distintas sin perder azar entre las 10 preguntas)
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const candidate = shuffleArray(QUESTIONS_BANK).slice(0, 4);
+        const unitCounts = {};
+        let valid = true;
+        for (const q of candidate) {
+          unitCounts[q.unit] = (unitCounts[q.unit] || 0) + 1;
+          if (unitCounts[q.unit] > 2) {
+            valid = false;
+            break;
+          }
+        }
+        if (valid) {
+          return candidate.sort((a, b) => a.id - b.id);
+        }
+      }
+      return shuffleArray(QUESTIONS_BANK).slice(0, 4);
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // RENDERIZADO DEL MODO SIMULACRO
+    // =========================================================================
+    function generateExam() {
+      currentExamQuestions = pickBalancedRandomFour();
+      const container = document.getElementById("simulacro-cards");
+
+      container.innerHTML = currentExamQuestions
+        .map((q, idx) => {
+          const cardNum = idx + 1;
+          const graphBadge = q.hasGraph
+            ? `<span class="badge badge-graph-yes">📊 Lleva gráfico</span>`
+            : `<span class="badge badge-graph-no">📝 Sin gráfico</span>`;
+
+          const conceptsHTML = q.keyConcepts
+            .map(
+              (c, cIdx) => `
+              <li>
+                <label>
+                  <input type="checkbox" id="chk-${q.id}-${cIdx}" />
+                  <span>${escapeHTML(c)}</span>
+                </label>
+              </li>`
+            )
+            .join("");
+
+          const structureHTML = q.structure
+            .map((s) => `<li>${escapeHTML(s)}</li>`)
+            .join("");
+
+          const diagramBlock = q.hasGraph
+            ? `
+              <div class="diagram-wrapper">
+                <div class="diagram-caption">📐 Gráfico esperado en el examen: ${escapeHTML(q.diagramTitle)}</div>
+                ${getDiagramSVG(q.diagramKey, "sim-" + q.id)}
+              </div>`
+            : "";
+
+          return `
+            <article class="q-card" id="sim-card-${cardNum}">
+              <div class="q-header">
+                <div class="q-badges">
+                  <span class="badge badge-num">Tarjeta ${cardNum} de 4</span>
+                  <span class="badge badge-unit">${escapeHTML(q.unit)}</span>
+                  ${graphBadge}
+                </div>
+              </div>
+
+              <h3 class="q-title">${escapeHTML(q.title)}</h3>
+              <p class="q-prompt">${escapeHTML(q.prompt)}</p>
+
+              <details class="quick-notes">
+                <summary>✏️ Espacio opcional de notas rápidas / borrador de ideas</summary>
+                <div class="quick-notes-body">
+                  <textarea placeholder="Anotá palabras disparadoras o esquema rápido si lo necesitás (recordá priorizar desarrollar la respuesta en papel o mentalmente)..."></textarea>
+                </div>
+              </details>
+
+              <button
+                type="button"
+                class="btn btn-outline-accent rubric-toggle-btn"
+                id="rubric-btn-${cardNum}"
+                aria-expanded="false"
+                onclick="toggleRubric(${cardNum})"
+              >
+                ✅ Ver pauta de corrección (conceptos clave y estructura)
+              </button>
+
+              <div class="rubric-panel" id="rubric-panel-${cardNum}">
+                <div class="rubric-grid">
+                  <div class="info-box concepts-box">
+                    <h4>✔ Conceptos clave que sí o sí debe incluir</h4>
+                    <ul class="checklist">
+                      ${conceptsHTML}
+                    </ul>
+                  </div>
+
+                  <div class="info-box structure-box">
+                    <h4>🧭 Estructura recomendada para redactar</h4>
+                    <ol class="structure-list">
+                      ${structureHTML}
+                    </ol>
+                  </div>
+                </div>
+
+                ${diagramBlock}
+
+                <details class="model-answer-details">
+                  <summary>📖 Ver respuesta modelo redactada completa</summary>
+                  <p>${escapeHTML(q.answer)}</p>
+                </details>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      updateToggleAllBtnLabel();
+    }
+
+    function toggleRubric(cardNum) {
+      const panel = document.getElementById(`rubric-panel-${cardNum}`);
+      const btn = document.getElementById(`rubric-btn-${cardNum}`);
+      const isOpen = panel.classList.toggle("open");
+
+      btn.setAttribute("aria-expanded", String(isOpen));
+      btn.innerHTML = isOpen
+        ? "🙈 Ocultar pauta de corrección"
+        : "✅ Ver pauta de corrección (conceptos clave y estructura)";
+
+      updateToggleAllBtnLabel();
+    }
+
+    function toggleAllRubrics() {
+      const panels = Array.from(document.querySelectorAll("#simulacro-cards .rubric-panel"));
+      const anyClosed = panels.some((p) => !p.classList.contains("open"));
+
+      panels.forEach((panel, idx) => {
+        const cardNum = idx + 1;
+        const btn = document.getElementById(`rubric-btn-${cardNum}`);
+        panel.classList.toggle("open", anyClosed);
+        btn.setAttribute("aria-expanded", String(anyClosed));
+        btn.innerHTML = anyClosed
+          ? "🙈 Ocultar pauta de corrección"
+          : "✅ Ver pauta de corrección (conceptos clave y estructura)";
+      });
+
+      updateToggleAllBtnLabel();
+    }
+
+    function updateToggleAllBtnLabel() {
+      const panels = Array.from(document.querySelectorAll("#simulacro-cards .rubric-panel"));
+      const allOpen = panels.length > 0 && panels.every((p) => p.classList.contains("open"));
+      const masterBtn = document.getElementById("toggle-all-rubrics-btn");
+      masterBtn.innerHTML = allOpen
+        ? "🙈 Ocultar todas las pautas"
+        : "👁️ Mostrar todas las pautas";
+    }
+
+    // =========================================================================
+    // RENDERIZADO DEL MODO REPASO / LECTURA (10 PREGUNTAS)
+    // =========================================================================
+    function renderUnitFilters() {
+      const container = document.getElementById("unit-filters");
+      container.innerHTML = UNITS.map((unit) => {
+        const count = unit === "Todas"
+          ? QUESTIONS_BANK.length
+          : QUESTIONS_BANK.filter((q) => q.unit === unit).length;
+        const activeClass = selectedUnitFilter === unit ? "active" : "";
+        return `
+          <button
+            type="button"
+            class="unit-pill ${activeClass}"
+            onclick="setUnitFilter('${escapeHTML(unit)}')"
+          >
+            ${escapeHTML(unit)} (${count})
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setUnitFilter(unit) {
+      selectedUnitFilter = unit;
+      renderUnitFilters();
+      renderRepaso();
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderRepaso() {
+      const query = normalizeText(document.getElementById("search-input").value.trim());
+      const container = document.getElementById("repaso-cards");
+      const counter = document.getElementById("repaso-counter");
+
+      const filtered = QUESTIONS_BANK.filter((q) => {
+        const matchesUnit = selectedUnitFilter === "Todas" || q.unit === selectedUnitFilter;
+        if (!matchesUnit) return false;
+        if (!query) return true;
+
+        const haystack = normalizeText(
+          [q.title, q.unit, q.prompt, q.answer, ...q.keyConcepts, ...q.structure].join(" ")
+        );
+        return haystack.includes(query);
+      });
+
+      counter.textContent = `Mostrando ${filtered.length} de ${QUESTIONS_BANK.length} preguntas`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p><strong>No se encontraron preguntas para esa búsqueda o filtro.</strong></p>
+            <p style="margin-top:0.35rem; font-size:0.88rem;">Probá con otra palabra clave o seleccioná «Todas» las unidades.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((q) => {
+          const graphBadge = q.hasGraph
+            ? `<span class="badge badge-graph-yes">📊 Lleva gráfico</span>`
+            : `<span class="badge badge-graph-no">📝 Sin gráfico</span>`;
+
+          const conceptsHTML = q.keyConcepts
+            .map((c) => `<li>• ${escapeHTML(c)}</li>`)
+            .join("");
+
+          const structureHTML = q.structure
+            .map((s) => `<li>${escapeHTML(s)}</li>`)
+            .join("");
+
+          const diagramBlock = q.hasGraph
+            ? `
+              <div class="diagram-wrapper">
+                <div class="diagram-caption">📐 Gráfico de estudio: ${escapeHTML(q.diagramTitle)}</div>
+                ${getDiagramSVG(q.diagramKey, "rep-" + q.id)}
+              </div>`
+            : "";
+
+          return `
+            <article class="q-card" id="repaso-q-${q.id}">
+              <div class="q-header">
+                <div class="q-badges">
+                  <span class="badge badge-num">Pregunta #${q.id}</span>
+                  <span class="badge badge-unit">${escapeHTML(q.unit)}</span>
+                  ${graphBadge}
+                </div>
+              </div>
+
+              <h3 class="q-title">${escapeHTML(q.title)}</h3>
+              <p class="q-prompt">${escapeHTML(q.prompt)}</p>
+
+              <div class="answer-box">
+                <h4>Respuesta completa reformulada</h4>
+                <p>${escapeHTML(q.answer)}</p>
+              </div>
+
+              <div class="rubric-grid" style="margin-bottom: ${q.hasGraph ? "0.9rem" : "0"};">
+                <div class="info-box concepts-box">
+                  <h4>✔ Conceptos clave obligatorios</h4>
+                  <ul class="checklist" style="gap:0.4rem; font-size:0.89rem;">
+                    ${conceptsHTML}
+                  </ul>
+                </div>
+
+                <div class="info-box structure-box">
+                  <h4>🧭 Estructura recomendada</h4>
+                  <ol class="structure-list">
+                    ${structureHTML}
+                  </ol>
+                </div>
+              </div>
+
+              ${diagramBlock}
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      updateTimerUI();
+      generateExam();
+      renderUnitFilters();
+      renderRepaso();
+    });
+  </script>
+</body>
+</html>
