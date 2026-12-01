@@ -866,7 +866,7 @@
             aria-selected="false"
             onclick="switchMode('repaso')"
           >
-            📚 Modo Repaso / Lectura (10)
+            📚 Modo Repaso / Lectura (18)
           </button>
         </nav>
 
@@ -931,11 +931,11 @@
               type="search"
               id="search-input"
               class="search-input"
-              placeholder="Buscar por concepto, teoría, autor o palabra clave (ej. Porter, certidumbre, McGregor, validez)..."
+              placeholder="Buscar por concepto, teoría, autor o palabra clave (ej. Porter, APO, BCG, reingeniería, equidad, McGregor)..."
               oninput="renderRepaso()"
             />
           </div>
-          <span class="results-counter" id="repaso-counter">Mostrando 10 de 10 preguntas</span>
+          <span class="results-counter" id="repaso-counter">Mostrando 18 de 18 preguntas</span>
         </div>
 
         <div class="unit-pills" id="unit-filters" role="group" aria-label="Filtrar por unidad"></div>
@@ -945,7 +945,7 @@
     </section>
 
     <footer>
-      Proyectos Informáticos I · Banco completo de 10 preguntas de examen final con pautas de corrección y esquemas vectoriales integrados.
+      Proyectos Informáticos I · Banco completo de 18 preguntas de examen final con pautas de corrección y esquemas vectoriales integrados.
     </footer>
   </main>
 
@@ -1243,13 +1243,327 @@
             <line x1="704" y1="195" x2="736" y2="195" stroke="var(--svg-accent)" stroke-width="2.4" marker-end="url(#${prefix}-arr-rm)"/>
           </svg>`;
 
+        case "apo_sistemico":
+          return `
+          <svg viewBox="0 0 960 545" role="img" aria-label="Enfoque sistémico de la Administración por Objetivos (APO)">
+            <defs>
+              <marker id="${prefix}-arr-apo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
+              </marker>
+              <marker id="${prefix}-arr-apo-sub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-stroke)" />
+              </marker>
+            </defs>
+
+            <!-- Factores superiores: Percepción/Información y Factores Externos -->
+            <rect x="332" y="16" width="220" height="48" rx="8" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="1.7"/>
+            <text x="442" y="37" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Percepción y manejo</text>
+            <text x="442" y="53" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">de la información</text>
+
+            <rect x="568" y="16" width="220" height="48" rx="8" fill="var(--svg-card-warm)" stroke="var(--svg-stroke)" stroke-width="1.7"/>
+            <text x="678" y="37" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Factores externos</text>
+            <text x="678" y="53" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Oportunidades y restricciones)</text>
+
+            <line x1="442" y1="64" x2="442" y2="83" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#${prefix}-arr-apo-sub)"/>
+            <line x1="678" y1="64" x2="678" y2="83" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#${prefix}-arr-apo-sub)"/>
+
+            <!-- Columna izquierda: Insumos e Insumos meta -->
+            <rect x="14" y="132" width="132" height="92" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="80" y="158" text-anchor="middle" fill="var(--svg-accent)" font-size="12.5" font-weight="800">Insumos</text>
+            <text x="80" y="177" text-anchor="middle" fill="var(--svg-subtext)" font-size="11">Humanos, capital,</text>
+            <text x="80" y="193" text-anchor="middle" fill="var(--svg-subtext)" font-size="11">administrativos,</text>
+            <text x="80" y="209" text-anchor="middle" fill="var(--svg-subtext)" font-size="11">tecnológicos</text>
+
+            <rect x="14" y="238" width="132" height="92" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="80" y="264" text-anchor="middle" fill="var(--svg-accent)" font-size="12.5" font-weight="800">Insumos meta</text>
+            <text x="80" y="283" text-anchor="middle" fill="var(--svg-subtext)" font-size="11">Empleados, clientes,</text>
+            <text x="80" y="299" text-anchor="middle" fill="var(--svg-subtext)" font-size="11">proveedores,</text>
+            <text x="80" y="315" text-anchor="middle" fill="var(--svg-subtext)" font-size="11">accionistas, sociedad</text>
+
+            <!-- Planeación estratégica y Jerarquías de objetivos -->
+            <rect x="170" y="166" width="138" height="132" rx="10" fill="var(--svg-card-alt)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="239" y="202" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Planeación</text>
+            <text x="239" y="219" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">estratégica</text>
+            <line x1="192" y1="232" x2="286" y2="232" stroke="var(--svg-stroke-muted)" stroke-width="1.2"/>
+            <text x="239" y="254" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Jerarquías</text>
+            <text x="239" y="271" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">de objetivos</text>
+
+            <line x1="146" y1="188" x2="165" y2="205" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-apo)"/>
+            <line x1="146" y1="276" x2="165" y2="258" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-apo)"/>
+            <line x1="308" y1="232" x2="327" y2="232" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-apo)"/>
+
+            <!-- Contenedor del Ciclo Central de la APO -->
+            <rect x="332" y="88" width="456" height="288" rx="14" fill="none" stroke="var(--svg-stroke-muted)" stroke-width="1.8" stroke-dasharray="6 4"/>
+
+            <!-- 1. Fijación de objetivos -->
+            <rect x="455" y="102" width="210" height="46" rx="9" fill="var(--svg-card-alt)" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="560" y="130" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="800">1. Fijación de objetivos</text>
+
+            <!-- 2. Planeación de la acción -->
+            <rect x="646" y="204" width="130" height="56" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="711" y="229" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">2. Planeación</text>
+            <text x="711" y="246" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">de la acción</text>
+
+            <!-- 3. Instrumentación -->
+            <rect x="455" y="316" width="210" height="46" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="560" y="344" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">3. Instrumentación</text>
+
+            <!-- 4. Control y evaluación -->
+            <rect x="344" y="204" width="130" height="56" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="409" y="229" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">4. Control y</text>
+            <text x="409" y="246" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">evaluación</text>
+
+            <!-- Núcleo: Desarrollo de la organización -->
+            <rect x="492" y="196" width="136" height="72" rx="10" fill="var(--svg-card-purple)" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="560" y="222" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="800">Desarrollo</text>
+            <text x="560" y="239" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="800">de la</text>
+            <text x="560" y="256" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="800">organización</text>
+
+            <!-- Conexiones internas hacia Desarrollo de la organización -->
+            <line x1="560" y1="148" x2="560" y2="196" stroke="var(--svg-stroke-muted)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <line x1="560" y1="268" x2="560" y2="316" stroke="var(--svg-stroke-muted)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <line x1="474" y1="232" x2="492" y2="232" stroke="var(--svg-stroke-muted)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <line x1="628" y1="232" x2="646" y2="232" stroke="var(--svg-stroke-muted)" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+            <!-- Flechas del ciclo APO -->
+            <path d="M 665 125 L 711 125 L 711 198" fill="none" stroke="var(--svg-accent)" stroke-width="2.1" marker-end="url(#${prefix}-arr-apo)"/>
+            <path d="M 711 260 L 711 339 L 671 339" fill="none" stroke="var(--svg-accent)" stroke-width="2.1" marker-end="url(#${prefix}-arr-apo)"/>
+            <path d="M 455 339 L 409 339 L 409 266" fill="none" stroke="var(--svg-accent)" stroke-width="2.1" marker-end="url(#${prefix}-arr-apo)"/>
+            <path d="M 409 204 L 409 125 L 449 125" fill="none" stroke="var(--svg-accent)" stroke-width="2.1" marker-end="url(#${prefix}-arr-apo)"/>
+
+            <!-- Subsistemas debajo del ciclo -->
+            <rect x="332" y="404" width="456" height="58" rx="9" fill="var(--svg-card-alt)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="560" y="427" text-anchor="middle" fill="var(--svg-accent)" font-size="12" font-weight="800">Subsistemas gerenciales integrados</text>
+            <text x="560" y="447" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">RR.HH. · Desarrollo de carrera · Recompensas · Presupuesto · Otros</text>
+            <line x1="520" y1="376" x2="520" y2="399" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#${prefix}-arr-apo-sub)"/>
+            <line x1="600" y1="404" x2="600" y2="381" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#${prefix}-arr-apo-sub)"/>
+
+            <!-- Derecha: Productos -->
+            <line x1="788" y1="232" x2="808" y2="232" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-apo)"/>
+            <rect x="814" y="156" width="132" height="152" rx="10" fill="var(--svg-card-green)" stroke="var(--svg-accent)" stroke-width="2.2"/>
+            <text x="880" y="188" text-anchor="middle" fill="var(--svg-accent)" font-size="13.5" font-weight="800">Productos</text>
+            <text x="880" y="213" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="600">• Bienes y servicios</text>
+            <text x="880" y="233" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="600">• Utilidades</text>
+            <text x="880" y="253" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="600">• Satisfacción</text>
+            <text x="880" y="273" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="600">• Desarrollo RR.HH.</text>
+
+            <!-- Lazo inferior: Reenergización del sistema -->
+            <path d="M 880 308 L 880 508 L 80 508 L 80 336" fill="none" stroke="var(--svg-stroke)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#${prefix}-arr-apo-sub)"/>
+            <rect x="375" y="490" width="210" height="34" rx="17" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <text x="480" y="512" text-anchor="middle" fill="var(--svg-accent)" font-size="12" font-weight="800">↺ Reenergización del sistema</text>
+          </svg>`;
+
+        case "matriz_bcg":
+          return `
+          <svg viewBox="0 0 840 465" role="img" aria-label="Matriz BCG de crecimiento y participación de mercado">
+            <!-- Título eje horizontal (arriba) -->
+            <text x="468" y="28" text-anchor="middle" fill="var(--svg-accent)" font-size="13" font-weight="800">POSICIÓN COMPETITIVA RELATIVA (PARTICIPACIÓN DE MERCADO)</text>
+            <text x="290" y="55" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Fuerte (Alta)</text>
+            <text x="646" y="55" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Débil (Baja)</text>
+
+            <!-- Título eje vertical (izquierda) -->
+            <text transform="translate(30, 255) rotate(-90)" text-anchor="middle" fill="var(--svg-accent)" font-size="13" font-weight="800">TASA DE CRECIMIENTO DE LA INDUSTRIA</text>
+            <text x="78" y="162" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Alta</text>
+            <text x="78" y="348" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Baja</text>
+
+            <!-- Cuadrante 1: Estrellas (Alta / Fuerte) -->
+            <rect x="115" y="70" width="346" height="178" rx="12" fill="var(--svg-card-alt)" stroke="var(--svg-accent)" stroke-width="2.3"/>
+            <text x="288" y="108" text-anchor="middle" fill="var(--svg-accent)" font-size="16" font-weight="800">★ ESTRELLAS</text>
+            <text x="288" y="131" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Alto crecimiento · Fuerte participación</text>
+            <text x="288" y="158" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">Gran potencial de crecimiento y utilidades.</text>
+            <text x="288" y="178" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">Exigen importantes recursos para sostener</text>
+            <text x="288" y="198" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">su expansión y liderazgo.</text>
+
+            <!-- Cuadrante 2: Interrogantes (Alta / Débil) -->
+            <rect x="475" y="70" width="346" height="178" rx="12" fill="var(--svg-card-warm)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="648" y="108" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="800">❓ INTERROGANTES</text>
+            <text x="648" y="131" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Alto crecimiento · Débil participación</text>
+            <text x="648" y="158" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">Negocios con baja cuota en mercado dinámico.</text>
+            <text x="648" y="178" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">Requieren inversión de capital para</text>
+            <text x="648" y="198" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">convertirse en estrellas.</text>
+
+            <!-- Cuadrante 3: Vacas de liquidez (Baja / Fuerte) -->
+            <rect x="115" y="262" width="346" height="178" rx="12" fill="var(--svg-card-green)" stroke="var(--svg-accent)" stroke-width="2.3"/>
+            <text x="288" y="300" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="800">💲 VACAS DE LIQUIDEZ</text>
+            <text x="288" y="323" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Bajo crecimiento · Fuerte participación</text>
+            <text x="288" y="350" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">Posición consolidada y producción a bajo costo.</text>
+            <text x="288" y="370" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">Generan efectivo excedente para financiar</text>
+            <text x="288" y="390" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">estrellas e interrogantes.</text>
+
+            <!-- Cuadrante 4: Perros (Baja / Débil) -->
+            <rect x="475" y="262" width="346" height="178" rx="12" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="648" y="300" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="800">🐾 PERROS</text>
+            <text x="648" y="323" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Bajo crecimiento · Débil participación</text>
+            <text x="648" y="350" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">Negocios con escasa cuota y mercado estancado.</text>
+            <text x="648" y="370" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">No son rentables; suelen desinvertirse</text>
+            <text x="648" y="390" text-anchor="middle" fill="var(--svg-subtext)" font-size="12">o liquidarse.</text>
+          </svg>`;
+
+        case "integracion_sistemica":
+          return `
+          <svg viewBox="0 0 920 610" role="img" aria-label="Enfoque sistémico de la integración de personal">
+            <defs>
+              <marker id="${prefix}-arr-stf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
+              </marker>
+              <marker id="${prefix}-arr-stf-sub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-stroke)" />
+              </marker>
+            </defs>
+
+            <!-- Columna lateral izquierda: Ambiente externo -->
+            <rect x="16" y="24" width="150" height="562" rx="11" fill="var(--svg-card-warm)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="91" y="268" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">Ambiente</text>
+            <text x="91" y="287" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">externo</text>
+            <text x="91" y="315" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">Mercado laboral,</text>
+            <text x="91" y="333" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">leyes, economía,</text>
+            <text x="91" y="351" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">tecnología, sociedad</text>
+
+            <!-- Columna lateral derecha: Condiciones internas -->
+            <rect x="754" y="24" width="150" height="562" rx="11" fill="var(--svg-card-purple)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="829" y="256" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">Condiciones</text>
+            <text x="829" y="275" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">internas</text>
+            <text x="829" y="303" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">Políticas de personal,</text>
+            <text x="829" y="321" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">clima organizacional,</text>
+            <text x="829" y="339" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">sistema de</text>
+            <text x="829" y="357" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">compensaciones</text>
+
+            <!-- Fila 1: Planes empresariales -> Planes organizacionales -->
+            <rect x="204" y="24" width="230" height="46" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="319" y="52" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Planes empresariales</text>
+
+            <rect x="486" y="24" width="230" height="46" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="601" y="52" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Planes organizacionales</text>
+
+            <line x1="434" y1="47" x2="480" y2="47" stroke="var(--svg-accent)" stroke-width="2.1" marker-end="url(#${prefix}-arr-stf)"/>
+
+            <!-- Fila 2: Requerimientos vs Inventario -->
+            <rect x="204" y="102" width="238" height="54" rx="9" fill="var(--svg-card-alt)" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="323" y="126" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Cantidad y tipo de</text>
+            <text x="323" y="144" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">administradores requeridos</text>
+
+            <rect x="478" y="102" width="238" height="54" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="597" y="126" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Inventario de</text>
+            <text x="597" y="144" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">administradores</text>
+
+            <path d="M 601 70 L 601 86 L 323 86 L 323 96" fill="none" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+
+            <!-- Fila 3: Análisis de necesidades presentes y futuras -->
+            <rect x="260" y="188" width="400" height="48" rx="9" fill="var(--svg-card-alt)" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="460" y="217" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="800">Análisis de necesidades presentes y futuras</text>
+
+            <line x1="340" y1="156" x2="395" y2="183" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+            <line x1="580" y1="156" x2="525" y2="183" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+
+            <!-- Fila 4: Fuentes internas y Fuentes externas -->
+            <rect x="235" y="268" width="200" height="44" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="335" y="295" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Fuentes internas</text>
+
+            <rect x="485" y="268" width="200" height="44" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="585" y="295" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Fuentes externas</text>
+
+            <line x1="410" y1="236" x2="355" y2="263" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+            <line x1="510" y1="236" x2="565" y2="263" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+
+            <!-- Fila 5: Reclutamiento, selección, colocación, promoción y separación -->
+            <rect x="210" y="344" width="500" height="56" rx="10" fill="var(--svg-card-alt)" stroke="var(--svg-accent)" stroke-width="2.2"/>
+            <text x="460" y="369" text-anchor="middle" fill="var(--svg-accent)" font-size="13" font-weight="800">Reclutamiento · Selección · Colocación · Promoción</text>
+            <text x="460" y="388" text-anchor="middle" fill="var(--svg-subtext)" font-size="12" font-weight="600">(y Separación)</text>
+
+            <line x1="335" y1="312" x2="395" y2="339" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+            <line x1="585" y1="312" x2="525" y2="339" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+
+            <!-- Fila 6: Evaluación, Estrategia de carrera y Capacitación y desarrollo -->
+            <rect x="215" y="434" width="230" height="54" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="330" y="458" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Evaluación y Estrategia</text>
+            <text x="330" y="476" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">de carrera</text>
+
+            <rect x="475" y="434" width="230" height="54" rx="9" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="590" y="458" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Capacitación y</text>
+            <text x="590" y="476" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">desarrollo</text>
+
+            <line x1="400" y1="400" x2="350" y2="429" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+            <line x1="520" y1="400" x2="570" y2="429" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+            <line x1="445" y1="461" x2="470" y2="461" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#${prefix}-arr-stf-sub)"/>
+
+            <!-- Fila 7: Liderazgo y control -->
+            <rect x="295" y="524" width="330" height="52" rx="10" fill="var(--svg-card-green)" stroke="var(--svg-accent)" stroke-width="2.2"/>
+            <text x="460" y="555" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="800">Liderazgo (Dirección) y Control</text>
+
+            <line x1="355" y1="488" x2="415" y2="519" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+            <line x1="565" y1="488" x2="505" y2="519" stroke="var(--svg-accent)" stroke-width="2" marker-end="url(#${prefix}-arr-stf)"/>
+
+            <!-- Vínculos con Ambiente externo e interno -->
+            <line x1="166" y1="290" x2="229" y2="290" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#${prefix}-arr-stf-sub)"/>
+            <line x1="166" y1="372" x2="204" y2="372" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#${prefix}-arr-stf-sub)"/>
+            <line x1="754" y1="290" x2="691" y2="290" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#${prefix}-arr-stf-sub)"/>
+            <line x1="754" y1="372" x2="716" y2="372" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#${prefix}-arr-stf-sub)"/>
+          </svg>`;
+
+        case "teoria_equidad":
+          return `
+          <svg viewBox="0 0 880 410" role="img" aria-label="Esquema de la Teoría de la Equidad de J. Stacy Adams">
+            <defs>
+              <marker id="${prefix}-arr-eq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--svg-accent)" />
+              </marker>
+            </defs>
+
+            <!-- Nodo inicial: Equilibrio o desequilibrio de recompensas -->
+            <rect x="18" y="132" width="242" height="146" rx="12" fill="var(--svg-card-alt)" stroke="var(--svg-accent)" stroke-width="2.4"/>
+            <text x="139" y="166" text-anchor="middle" fill="var(--svg-accent)" font-size="13.5" font-weight="800">Equilibrio o desequilibrio</text>
+            <text x="139" y="185" text-anchor="middle" fill="var(--svg-accent)" font-size="13.5" font-weight="800">de recompensas</text>
+            <line x1="38" y1="199" x2="240" y2="199" stroke="var(--svg-stroke-muted)" stroke-width="1.2"/>
+            <text x="139" y="220" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="600">Comparación subjetiva (Adams):</text>
+            <text x="139" y="239" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">Resultados / Insumos (propios)</text>
+            <text x="139" y="257" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">vs. Resultados / Insumos (otros)</text>
+
+            <!-- Rama 1: Recompensa inequitativa -->
+            <rect x="316" y="38" width="228" height="82" rx="10" fill="var(--svg-card-warm)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="430" y="74" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">Recompensa inequitativa</text>
+            <text x="430" y="96" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Subrecompensa / injusticia)</text>
+
+            <rect x="600" y="26" width="262" height="106" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="731" y="56" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">• Insatisfacción</text>
+            <text x="731" y="81" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">• Menor producción</text>
+            <text x="731" y="106" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">• Abandono de la organización</text>
+
+            <!-- Rama 2: Recompensa equitativa -->
+            <rect x="316" y="164" width="228" height="82" rx="10" fill="var(--svg-card-green)" stroke="var(--svg-accent)" stroke-width="2.2"/>
+            <text x="430" y="200" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">Recompensa equitativa</text>
+            <text x="430" y="222" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Equilibrio percibido)</text>
+
+            <rect x="600" y="164" width="262" height="82" rx="10" fill="var(--svg-card-green)" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="731" y="200" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="800">• Mantenimiento del mismo</text>
+            <text x="731" y="220" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="800">nivel de producción</text>
+
+            <!-- Rama 3: Recompensa más que equitativa -->
+            <rect x="316" y="290" width="228" height="82" rx="10" fill="var(--svg-card-purple)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="430" y="322" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">Recompensa más</text>
+            <text x="430" y="341" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="800">que equitativa</text>
+            <text x="430" y="359" text-anchor="middle" fill="var(--svg-subtext)" font-size="11.5">(Sobrerecompensa)</text>
+
+            <rect x="600" y="284" width="262" height="94" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="731" y="322" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">• Trabajo más intenso</text>
+            <text x="731" y="348" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">• Desestimación de la recompensa</text>
+
+            <!-- Flechas ramificadas -->
+            <path d="M 260 175 L 288 175 L 288 79 L 310 79" fill="none" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-eq)"/>
+            <line x1="260" y1="205" x2="310" y2="205" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-eq)"/>
+            <path d="M 260 235 L 288 235 L 288 331 L 310 331" fill="none" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-eq)"/>
+
+            <line x1="544" y1="79" x2="594" y2="79" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-eq)"/>
+            <line x1="544" y1="205" x2="594" y2="205" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-eq)"/>
+            <line x1="544" y1="331" x2="594" y2="331" stroke="var(--svg-accent)" stroke-width="2.2" marker-end="url(#${prefix}-arr-eq)"/>
+          </svg>`;
+
         default:
           return "";
       }
     }
 
     // =========================================================================
-    // BANCO EXACTO DE LAS 10 PREGUNTAS DE EXAMEN FINAL
+    // BANCO EXACTO DE LAS 18 PREGUNTAS DE EXAMEN FINAL
     // =========================================================================
     const QUESTIONS_BANK = [
       {
@@ -1458,6 +1772,168 @@
           "Relación causal entre funciones, características de subordinados y condiciones de trabajo hacia la motivación y eficacia organizacional.",
           "Descripción de los cuatro comportamientos de liderazgo + dibujo del esquema."
         ]
+      },
+      {
+        id: 11,
+        unit: "Unidad 2: Planeación",
+        title: "Administración por objetivos (APO)",
+        prompt: "Explique qué es la Administración por Objetivos (APO), cómo evolucionó, cuáles son sus ventajas y debilidades por mala aplicación, y desarrolle el gráfico de su enfoque sistémico.",
+        hasGraph: true,
+        diagramKey: "apo_sistemico",
+        diagramTitle: "Enfoque sistémico de la Administración por Objetivos (APO)",
+        answer: "La APO es un sistema administrativo integral y sistemático, orientado a resultados, que busca el logro efectivo, eficiente y eficaz de objetivos organizacionales e individuales. En su evolución pasó de fijar metas aisladas a integrar subsistemas gerenciales (RRHH, carrera, recompensas, presupuesto) y promover el autocontrol y la autodirección. Sus ventajas incluyen mejorar la planeación orientada a resultados, precisar funciones/estructuras y autoridad, fomentar el compromiso y facilitar controles correctivos. Sus debilidades (por mala aplicación) son tratarla como técnica mecánica sin enseñar su filosofía de autocontrol, desorientación respecto a metas corporativas, dificultad para fijar metas verificables y flexibles, cortoplacismo, cuantificación excesiva e inflexibilidad ante cambios del entorno.",
+        keyConcepts: [
+          "Sistema administrativo integral y sistemático orientado a resultados (objetivos organizacionales e individuales).",
+          "Evolución: de metas aisladas a integración de subsistemas (RR.HH., carrera, recompensas, presupuesto) y autocontrol/autodirección.",
+          "Ventajas principales: planeación orientada a resultados, precisión de funciones/estructuras y autoridad, compromiso y controles correctivos.",
+          "Debilidades por mala aplicación: aplicarla como técnica mecánica sin enseñar filosofía de autocontrol, desorientación corporativa, dificultad para fijar metas verificables/flexibles, cortoplacismo, cuantificación excesiva e inflexibilidad."
+        ],
+        structure: [
+          "Definición y evolución histórica/conceptual de la APO.",
+          "Ventajas clave de su implementación.",
+          "Debilidades derivadas de errores de aplicación + dibujo del gráfico del enfoque sistémico."
+        ]
+      },
+      {
+        id: 12,
+        unit: "Unidad 2: Planeación",
+        title: "Matriz BCG (Matriz de portafolio)",
+        prompt: "Desarrolle la Matriz de Portafolio de Negocios del Boston Consulting Group (BCG): indique su finalidad, ejes de análisis, caracterización de los cuatro cuadrantes, su limitación principal y su representación gráfica.",
+        hasGraph: true,
+        diagramKey: "matriz_bcg",
+        diagramTitle: "Matriz de Portafolio BCG (Crecimiento - Participación)",
+        answer: "Creada por el Boston Consulting Group para asignar recursos en empresas con varias líneas o UEN, relaciona la tasa de crecimiento de la industria con la posición competitiva relativa (participación de mercado). Interrogantes (alto crecimiento, baja participación) requieren inversión de capital para convertirse en estrellas. Estrellas (alto crecimiento, fuerte posición) tienen alto potencial y utilidades pero exigen recursos para crecer. Vacas de liquidez (bajo crecimiento, fuerte posición) producen a bajo costo y generan efectivo para financiar otras áreas. Perros (bajo crecimiento, débil participación) no son rentables. Como limitación, es un modelo simplista al basarse solo en crecimiento y participación.",
+        keyConcepts: [
+          "Herramienta del Boston Consulting Group para asignar recursos entre líneas de negocios o UEN.",
+          "Relación entre tasa de crecimiento de la industria (Alta/Baja) y posición competitiva relativa o participación de mercado (Fuerte/Débil).",
+          "Los 4 cuadrantes: Estrellas (Alta/Fuerte), Interrogantes (Alta/Débil), Vacas de liquidez (Baja/Fuerte) y Perros (Baja/Débil).",
+          "Limitación principal: modelo simplista / insuficiente al considerar únicamente dos variables (crecimiento y participación)."
+        ],
+        structure: [
+          "Finalidad estratégica y ejes que componen la matriz BCG.",
+          "Caracterización de cada uno de los 4 cuadrantes y su flujo de recursos.",
+          "Limitación principal del modelo + dibujo de la matriz de 4 cuadrantes."
+        ]
+      },
+      {
+        id: 13,
+        unit: "Unidad 3: Organización",
+        title: "Reingeniería de la organización",
+        prompt: "Defina en qué consiste la reingeniería de la organización, cuál es su objetivo sobre el desempeño empresarial y explique sus cuatro aspectos fundamentales.",
+        hasGraph: false,
+        diagramKey: null,
+        diagramTitle: null,
+        answer: "Implica replantear los fundamentos y rediseñar radicalmente los procesos de negocios para lograr mejoras drásticas en medidas clave de desempeño como calidad, costos, rapidez y servicio. Sus cuatro aspectos clave son: 1) Repensar los fundamentos (qué hace la empresa y por qué); 2) Rediseño radical (reinventar desde cero, no solo hacer ajustes superficiales); 3) Mejoras espectaculares (saltos importantes de desempeño, no mejoras marginales); y 4) Procesos (optimizar el sistema integral de procesos de negocio articulando aspectos técnicos, humanos y administrativos).",
+        keyConcepts: [
+          "Replantear los fundamentos y rediseñar radicalmente los procesos de negocios.",
+          "Lograr mejoras drásticas / espectaculares en medidas críticas: calidad, costos, rapidez y servicio.",
+          "Los 4 aspectos clave: 1) Repensar los fundamentos, 2) Rediseño radical (reinventar desde cero), 3) Mejoras espectaculares (no marginales) y 4) Enfoque en procesos integrales (técnicos, humanos y administrativos)."
+        ],
+        structure: [
+          "Definición y propósito central de la reingeniería en calidad, costos, rapidez y servicio.",
+          "Desarrollo ordenado de sus cuatro aspectos clave (fundamentos, rediseño radical, mejoras espectaculares y procesos)."
+        ]
+      },
+      {
+        id: 14,
+        unit: "Unidad 3: Organización",
+        title: "Unidades Estratégicas de Negocio (UEN)",
+        prompt: "Explique qué son las Unidades Estratégicas de Negocio (UEN), qué requisitos o atributos deben cumplir para considerarse tales y qué precaución estratégica requieren.",
+        hasGraph: false,
+        diagramKey: null,
+        diagramTitle: null,
+        answer: "Son negocios o líneas bien diferenciadas que operan como unidades autónomas dentro de una gran compañía, administradas como si fueran empresas independientes para que no queden opacadas por otras áreas. Para ser UEN suelen contar con misión propia, competidores definidos, planes propios, manejo autónomo de recursos clave y un gerente responsable de su desempeño y rentabilidad. Como cuidado, debe equilibrarse su autonomía con el apoyo a las competencias centrales compartidas de la organización.",
+        keyConcepts: [
+          "Unidades autónomas o líneas diferenciadas dentro de una gran empresa, administradas como negocios independientes.",
+          "Criterios y atributos: misión propia, competidores definidos, planes propios, manejo autónomo de recursos clave y gerente responsable de resultados/rentabilidad.",
+          "Cuidado estratégico: equilibrar la autonomía de cada UEN sin perder foco ni descuidar las competencias centrales compartidas de la corporación."
+        ],
+        structure: [
+          "Concepto y finalidad organizacional de las UEN.",
+          "Características y criterios que definen a una UEN.",
+          "Consideración estratégica sobre el equilibrio entre autonomía y competencias centrales."
+        ]
+      },
+      {
+        id: 15,
+        unit: "Unidad 3: Organización",
+        title: "Autoridad de línea, personal de staff y autoridad funcional",
+        prompt: "Defina y diferencie los conceptos de autoridad de línea, relación del personal de staff y autoridad funcional dentro de la estructura organizacional.",
+        hasGraph: false,
+        diagramKey: null,
+        diagramTitle: null,
+        answer: "La autoridad de línea es el vínculo directo de mando de superior a subordinado a lo largo de la escala organizacional (principio de escalonamiento); implica decidir y actuar directamente en las operaciones. El personal de staff cumple una función de asesoría, investigación y apoyo hacia los gerentes de línea, aportando visión amplia y aprendizaje organizacional sin mando directo sobre la operación. La autoridad funcional es el derecho delegado a un especialista o área (de línea o staff) para controlar procesos, prácticas o políticas específicas en otros departamentos, debiendo definirse con claridad para evitar confusiones.",
+        keyConcepts: [
+          "Autoridad de línea: relación directa de mando superior-subordinado (principio de escalonamiento), con responsabilidad directa de decisión y operación.",
+          "Personal de staff: relación de asesoría, investigación y apoyo a la línea, aportando visión amplia y aprendizaje organizacional sin mando operativo directo.",
+          "Autoridad funcional: derecho delegado a una persona o departamento para controlar procesos, prácticas o políticas específicas en otras áreas (requiere delimitación clara)."
+        ],
+        structure: [
+          "Definición de autoridad de línea y principio de escalonamiento.",
+          "Explicación del rol asesor y de apoyo del personal de staff.",
+          "Definición de autoridad funcional, alcance y necesidad de delimitarla claramente."
+        ]
+      },
+      {
+        id: 16,
+        unit: "Unidad 4: Integración de personal",
+        title: "Enfoque sistémico de la integración de personal",
+        prompt: "Explique el enfoque sistémico de la integración de personal (administración de recursos humanos), su vinculación con los planes, el entorno y las demás funciones gerenciales, e incluya su esquema gráfico.",
+        hasGraph: true,
+        diagramKey: "integracion_sistemica",
+        diagramTitle: "Enfoque sistémico de la integración de personal (Staffing)",
+        answer: "Integra la función de staffing con el sistema total de administración bajo un enfoque de sistema abierto. Los planes empresariales y organizacionales determinan qué gerentes/profesionales se necesitan, lo que se contrasta con el inventario interno disponible para analizar necesidades presentes y futuras. A partir de ahí se activan fuentes internas y externas para reclutar, seleccionar, colocar, promover o separar, junto con evaluación, plan de carrera, capacitación y desarrollo, interactuando con el ambiente externo, las políticas/compensaciones internas y las funciones de dirección y control.",
+        keyConcepts: [
+          "Sistema abierto que integra el staffing con el sistema administrativo total, el ambiente externo y las condiciones internas (políticas/compensaciones).",
+          "Flujo inicial: planes empresariales y organizacionales -> requerimientos de administradores vs. inventario interno -> análisis de necesidades presentes y futuras.",
+          "Ejecución: uso de fuentes internas y externas para reclutamiento, selección, colocación, promoción y separación.",
+          "Desarrollo y continuidad: evaluación, estrategia de carrera, capacitación y desarrollo, desembocando en liderazgo (dirección) y control."
+        ],
+        structure: [
+          "Visión sistémica y de sistema abierto de la integración de personal.",
+          "Recorrido secuencial desde planes e inventario de talento hasta reclutamiento/selección, desarrollo y dirección/control.",
+          "Interacción continua con el entorno externo y las políticas/compensaciones internas + gráfico del sistema."
+        ]
+      },
+      {
+        id: 17,
+        unit: "Unidad 5: Dirección",
+        title: "Teoría de la equidad",
+        prompt: "Desarrolle la Teoría de la Equidad de J. Stacy Adams en la motivación, explique cómo evalúan las personas la justicia de sus recompensas, qué consecuencias genera cada situación y realice el gráfico.",
+        hasGraph: true,
+        diagramKey: "teoria_equidad",
+        diagramTitle: "Teoría de la Equidad: Equilibrio o desequilibrio de recompensas",
+        answer: "Planteada por J. Stacy Adams, sostiene que la motivación depende de la percepción subjetiva de justicia al comparar la propia relación resultados/insumos (recompensa frente a esfuerzo, experiencia, capacitación) con la de otras personas. Si percibe recompensa inequitativa (injusta), puede sentir insatisfacción, bajar la cantidad/calidad de su trabajo o irse de la organización; si es equitativa, tiende a mantener su nivel de producción; y si la percibe más que equitativa, puede esforzarse más o desestimar la recompensa.",
+        keyConcepts: [
+          "Juicio subjetivo de justicia (J. Stacy Adams) comparando la relación resultados/insumos propia frente a la de otros.",
+          "Efectos de recompensa inequitativa: insatisfacción, menor producción (cantidad o calidad) y abandono de la organización.",
+          "Efecto de recompensa equitativa: mantenimiento del mismo nivel de producción.",
+          "Efectos de recompensa más que equitativa: trabajo más intenso o desestimación de la recompensa."
+        ],
+        structure: [
+          "Principio central de la teoría de la equidad de Adams (comparación resultados/insumos).",
+          "Análisis de las consecuencias conductuales ante recompensa inequitativa, equitativa y más que equitativa + gráfico de tres ramas."
+        ]
+      },
+      {
+        id: 18,
+        unit: "Unidad 5: Dirección",
+        title: "Estilos de liderazgo (basados en el uso de la autoridad)",
+        prompt: "Clasifique y compare los tres estilos clásicos de liderazgo basados en el uso de la autoridad (autocrático, democrático y de rienda suelta).",
+        hasGraph: false,
+        diagramKey: null,
+        diagramTitle: null,
+        answer: "Según el uso de la autoridad, se distinguen tres estilos clásicos. El líder autocrático concentra las decisiones, ordena y espera obediencia estricta, apoyándose en recompensas y castigos. El líder democrático consulta con los subordinados, escucha ideas y fomenta la participación antes de decidir en equipo. El líder de rienda suelta (laissez-faire) ejerce un control mínimo y otorga amplia libertad para que el grupo fije metas y resuelva cómo alcanzarlas, actuando sobre todo como proveedor de información y recursos.",
+        keyConcepts: [
+          "Clasificación del liderazgo según el grado de uso de la autoridad y participación otorgada.",
+          "Líder autocrático: centraliza decisiones, ordena y exige cumplimiento mediante recompensas y castigos.",
+          "Líder democrático (o participativo): consulta, alienta aportes de los subordinados y promueve decisiones compartidas.",
+          "Líder de rienda suelta (laissez-faire): uso mínimo de autoridad/control, alta independencia del grupo para fijar metas y medios, apoyo con información y recursos."
+        ],
+        structure: [
+          "Introducción al criterio de clasificación (uso de la autoridad).",
+          "Caracterización contrastada del líder autocrático, el líder democrático y el líder de rienda suelta en la toma de decisiones y relación con el grupo."
+        ]
       }
     ];
 
@@ -1609,20 +2085,15 @@
     }
 
     function pickBalancedRandomFour() {
-      // Procura variedad entre unidades limitando a máximo 2 preguntas de una misma unidad
-      // (así siempre aparecen al menos 3 unidades distintas sin perder azar entre las 10 preguntas)
-      for (let attempt = 0; attempt < 25; attempt++) {
+      // Procura variedad entre unidades asegurando al menos 3 unidades distintas entre las 4 preguntas
+      // (máximo 2 preguntas de una misma unidad, manteniendo azar real sobre las 18 preguntas)
+      for (let attempt = 0; attempt < 40; attempt++) {
         const candidate = shuffleArray(QUESTIONS_BANK).slice(0, 4);
         const unitCounts = {};
-        let valid = true;
         for (const q of candidate) {
           unitCounts[q.unit] = (unitCounts[q.unit] || 0) + 1;
-          if (unitCounts[q.unit] > 2) {
-            valid = false;
-            break;
-          }
         }
-        if (valid) {
+        if (Object.keys(unitCounts).length >= 3) {
           return candidate.sort((a, b) => a.id - b.id);
         }
       }
@@ -1777,7 +2248,7 @@
     }
 
     // =========================================================================
-    // RENDERIZADO DEL MODO REPASO / LECTURA (10 PREGUNTAS)
+    // RENDERIZADO DEL MODO REPASO / LECTURA (18 PREGUNTAS)
     // =========================================================================
     function renderUnitFilters() {
       const container = document.getElementById("unit-filters");
