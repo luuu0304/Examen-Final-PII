@@ -820,6 +820,820 @@
       border-top: 1px solid var(--border-subtle);
     }
 
+    /* =====================================================================
+       MODO QUIZ INTERACTIVO — ESTILOS
+       ===================================================================== */
+    .quiz-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .quiz-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .quiz-filter-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-right: 0.3rem;
+    }
+
+    .quiz-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .quiz-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .quiz-progress-wrap {
+      flex: 1;
+      min-width: 140px;
+      max-width: 240px;
+      height: 9px;
+      background: var(--bg-surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .metric-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.62rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .metric-pill.ok {
+      background: var(--bg-success-soft);
+      color: var(--success);
+      border-color: transparent;
+    }
+
+    .metric-pill.bad {
+      background: var(--bg-warning-soft);
+      color: var(--warning);
+      border-color: transparent;
+    }
+
+    .quiz-top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-sm {
+      padding: 0.44rem 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    /* Numbered Step Navigation */
+    .quiz-step-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      padding-top: 0.35rem;
+    }
+
+    .step-dot {
+      min-width: 32px;
+      height: 30px;
+      padding: 0 0.45rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .step-dot:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .step-dot.current {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .step-dot.done-ok {
+      background: var(--bg-success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .step-dot.done-bad {
+      background: var(--bg-warning-soft);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    /* Active Quiz Card */
+    .quiz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem 1.55rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge-type {
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+    }
+
+    .quiz-hint {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.85rem;
+      margin: 0.65rem 0 1.15rem;
+    }
+
+    /* 1) FILL BLANKS (Cloze) */
+    .cloze-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      font-size: 1rem;
+      line-height: 2.05;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .cloze-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-width: 120px;
+      padding: 0.12rem 0.65rem;
+      margin: 0 0.2rem;
+      border-radius: 7px;
+      border: 1.8px dashed var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: all 0.14s ease;
+    }
+
+    .cloze-slot.active-slot {
+      border-style: solid;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--bg-accent-soft);
+      color: var(--accent);
+    }
+
+    .cloze-slot.filled {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+    }
+
+    .cloze-slot.slot-ok {
+      border-style: solid;
+      border-color: var(--success);
+      background: var(--bg-success-soft);
+      color: var(--success);
+      cursor: default;
+    }
+
+    .cloze-slot.slot-bad {
+      border-style: solid;
+      border-color: var(--danger);
+      background: var(--bg-warning-soft);
+      color: var(--danger);
+      cursor: default;
+    }
+
+    .cloze-correction {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--bg-success-soft);
+      padding: 0.1rem 0.48rem;
+      border-radius: 5px;
+      margin-left: 0.2rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.9rem 1rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .word-bank-title {
+      width: 100%;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .word-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .word-chip:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .word-chip.used {
+      opacity: 0.38;
+      text-decoration: line-through;
+      cursor: default;
+    }
+
+    .word-chip.selected-chip {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    /* 2) CONCEPT MATCH (Asociar concepto con definición) */
+    .concept-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .concept-subcard {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .concept-subcard.sub-ok {
+      border-left: 4px solid var(--success);
+    }
+
+    .concept-subcard.sub-bad {
+      border-left: 4px solid var(--danger);
+    }
+
+    .concept-def-text {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .concept-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .concept-opt-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: left;
+    }
+
+    .concept-opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .concept-opt-btn.chosen {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .concept-opt-btn.opt-correct {
+      background: var(--bg-success-soft);
+      color: var(--success);
+      border-color: var(--success);
+      font-weight: 700;
+    }
+
+    .concept-opt-btn.opt-wrong {
+      background: var(--bg-warning-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* 3) ARROW CONNECT (Unir con flechas) */
+    .arrow-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 84px 1fr;
+      gap: 0;
+      align-items: start;
+      user-select: none;
+    }
+
+    @media (max-width: 720px) {
+      .arrow-board {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .arrow-svg-layer {
+        display: none;
+      }
+    }
+
+    .arrow-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    .arrow-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      z-index: 3;
+    }
+
+    .arrow-col-header {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .arrow-item {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-elevated);
+      border: 1.8px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.42;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      transition: all 0.14s ease;
+    }
+
+    .arrow-item:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .arrow-item.active-pick {
+      border-color: var(--accent);
+      background: var(--bg-accent-soft);
+      box-shadow: 0 0 0 3px var(--bg-accent-soft);
+    }
+
+    .arrow-item.paired-ok {
+      border-color: var(--success) !important;
+      background: var(--bg-success-soft) !important;
+    }
+
+    .arrow-item.paired-bad {
+      border-color: var(--danger) !important;
+      background: var(--bg-warning-soft) !important;
+    }
+
+    .arrow-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      flex-shrink: 0;
+    }
+
+    .pair-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      color: #fff;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    .arrow-fix-note {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-top: 0.3rem;
+    }
+
+    /* 4) DIAGRAM DROP (Arrastrar y completar gráficos) */
+    .diag-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.9rem 1rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+    }
+
+    .diag-chip {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      cursor: grab;
+      transition: all 0.14s ease;
+    }
+
+    .diag-chip:active {
+      cursor: grabbing;
+    }
+
+    .diag-chip:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .diag-chip.selected-chip {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .diag-chip.used {
+      opacity: 0.35;
+      text-decoration: line-through;
+      cursor: default;
+    }
+
+    .diag-canvas {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .drop-zone {
+      width: 100%;
+      min-height: 50px;
+      border: 2px dashed var(--svg-stroke-muted);
+      border-radius: 9px;
+      background: var(--svg-card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.5rem 0.7rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.2rem;
+      transition: all 0.15s ease;
+    }
+
+    .drop-zone:hover:not(:disabled),
+    .drop-zone.drag-over {
+      border-color: var(--accent);
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+    }
+
+    .drop-zone.filled {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--svg-card-alt);
+      color: var(--text-primary);
+    }
+
+    .drop-zone.dz-ok {
+      border-style: solid;
+      border-color: var(--success);
+      background: var(--bg-success-soft);
+      color: var(--success);
+      cursor: default;
+    }
+
+    .drop-zone.dz-bad {
+      border-style: solid;
+      border-color: var(--danger);
+      background: var(--bg-warning-soft);
+      color: var(--danger);
+      cursor: default;
+    }
+
+    .dz-clue {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .dz-fix {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-top: 0.2rem;
+    }
+
+    /* Specific Diagram Boards */
+    .bcg-grid {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      gap: 0.65rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 680px) {
+      .bcg-grid {
+        grid-template-columns: 1fr;
+      }
+      .bcg-axis-y {
+        display: none;
+      }
+    }
+
+    .bcg-quad-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .bcg-quad-meta {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .cadena-grid {
+      display: grid;
+      grid-template-columns: 1fr 130px;
+      gap: 0.65rem;
+      align-items: stretch;
+    }
+
+    .cadena-primarias-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    @media (max-width: 820px) {
+      .cadena-grid {
+        grid-template-columns: 1fr;
+      }
+      .cadena-primarias-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .rm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr 1fr;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .rm-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flow-static-node {
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0.55rem 0.8rem;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .flow-arrow-sep {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .carrera-board-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .integracion-board-grid {
+      display: grid;
+      grid-template-columns: 145px 1fr 145px;
+      gap: 0.7rem;
+      align-items: stretch;
+    }
+
+    .porter-board-mid {
+      display: grid;
+      grid-template-columns: 1fr auto 1.15fr auto 1fr;
+      gap: 0.5rem;
+      width: 100%;
+      align-items: center;
+    }
+
+    .dec-board-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr 1fr;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .carrera-board-grid,
+      .integracion-board-grid,
+      .porter-board-mid,
+      .dec-board-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Quiz Actions & Feedback */
+    .quiz-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .quiz-feedback {
+      margin-top: 1.1rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .quiz-feedback.fb-ok {
+      border-left: 4px solid var(--success);
+    }
+
+    .quiz-feedback.fb-bad {
+      border-left: 4px solid var(--warning);
+    }
+
+    .quiz-feedback h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-feedback p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Final Summary Card */
+    .quiz-summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-md);
+      margin-top: 1.25rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .summary-score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.25rem;
+    }
+
+    .summary-big-score {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    .reinforce-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    .reinforce-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+    }
+
     @media print {
       .topbar, .sim-actions, .timer-buttons, .repaso-toolbar {
         display: none !important;
@@ -867,6 +1681,16 @@
             onclick="switchMode('repaso')"
           >
             📚 Modo Repaso / Lectura (18)
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            id="tab-quiz"
+            role="tab"
+            aria-selected="false"
+            onclick="switchMode('quiz')"
+          >
+            🧠 Modo Quiz
           </button>
         </nav>
 
@@ -944,8 +1768,44 @@
       <div id="repaso-cards" class="questions-list"></div>
     </section>
 
+    <!-- MODO 3: QUIZ INTERACTIVO -->
+    <section id="view-quiz" class="view-section" aria-labelledby="tab-quiz">
+      <div class="quiz-toolbar">
+        <div class="quiz-filter-group" id="quiz-scope-pills" role="group" aria-label="Alcance o unidad del quiz"></div>
+        <div class="quiz-filter-group" id="quiz-type-pills" role="group" aria-label="Tipo de actividad del quiz"></div>
+
+        <div class="quiz-status-bar">
+          <div class="quiz-metrics">
+            <div class="quiz-progress-wrap" aria-hidden="true">
+              <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+            </div>
+            <span class="metric-pill" id="quiz-stat-progress">0 / 18 verificadas</span>
+            <span class="metric-pill ok" id="quiz-stat-ok">✔ 0 impecables</span>
+            <span class="metric-pill bad" id="quiz-stat-bad">✖ 0 a reforzar</span>
+          </div>
+
+          <div class="quiz-top-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="shuffleQuizRound()">
+              🔀 Nueva mezcla
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetQuizRound()">
+              ↺ Reiniciar ronda
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="finishAndShowQuizSummary()">
+              🏁 Comprobar ronda y resumen
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-step-nav" id="quiz-step-nav" aria-label="Navegación de ejercicios"></div>
+      </div>
+
+      <div id="quiz-stage-container"></div>
+      <div id="quiz-summary-container"></div>
+    </section>
+
     <footer>
-      Proyectos Informáticos I · Banco completo de 18 preguntas de examen final con pautas de corrección y esquemas vectoriales integrados.
+      Proyectos Informáticos I · Banco completo de 18 preguntas de examen final con simulacro, guía de estudio, gráficos vectoriales y modo quiz interactivo.
     </footer>
   </main>
 
@@ -1992,16 +2852,23 @@
     // NAVEGACIÓN ENTRE MODOS
     // =========================================================================
     function switchMode(mode) {
-      const isSim = mode === "simulacro";
+      const modes = ["simulacro", "repaso", "quiz"];
+      modes.forEach((m) => {
+        const isActive = m === mode;
+        const tab = document.getElementById(`tab-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        if (tab) {
+          tab.classList.toggle("active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+        }
+        if (view) {
+          view.classList.toggle("active", isActive);
+        }
+      });
 
-      document.getElementById("tab-simulacro").classList.toggle("active", isSim);
-      document.getElementById("tab-simulacro").setAttribute("aria-selected", String(isSim));
-
-      document.getElementById("tab-repaso").classList.toggle("active", !isSim);
-      document.getElementById("tab-repaso").setAttribute("aria-selected", String(!isSim));
-
-      document.getElementById("view-simulacro").classList.toggle("active", isSim);
-      document.getElementById("view-repaso").classList.toggle("active", !isSim);
+      if (mode === "quiz") {
+        requestAnimationFrame(() => drawActiveArrowLines());
+      }
     }
 
     // =========================================================================
@@ -2374,14 +3241,1703 @@
     }
 
     // =========================================================================
-    // INICIALIZACIÓN
+    // MODO QUIZ INTERACTIVO (18 PREGUNTAS CUBIERTAS + 4 DINÁMICAS DISTINTAS)
     // =========================================================================
+    const PAIR_COLORS = [
+      "#2563eb",
+      "#7c3aed",
+      "#0891b2",
+      "#d97706",
+      "#db2777",
+      "#059669"
+    ];
+
+    const QUIZ_TYPE_META = {
+      fill_blanks: { label: "✍️ Completar definición", short: "Completar definición" },
+      concept_match: { label: "🗂️ Asociar concepto", short: "Asociar concepto" },
+      arrow_connect: { label: "🔗 Unir con flechas", short: "Unir con flechas" },
+      diagram_drop: { label: "🧩 Completar gráfico", short: "Completar gráfico" }
+    };
+
+    const QUIZ_ACTIVITIES = [
+      // #1 — Porter (Unir con flechas)
+      {
+        uid: "q1_arrow",
+        questionId: 1,
+        isPrimary18: true,
+        type: "arrow_connect",
+        title: "Fuerzas de Porter y estrategias genéricas",
+        instruction: "Uní cada fuerza competitiva o estrategia genérica de la Columna A con su efecto o definición exacta en la Columna B (hacé clic en A y luego en B; clic de nuevo para desconectar).",
+        pairs: [
+          {
+            left: "Poder de negociación de clientes (Fuerza 1)",
+            right: "Capacidad de los compradores para exigir menores precios o mayor calidad y servicio."
+          },
+          {
+            left: "Poder de negociación de proveedores (Fuerza 2)",
+            right: "Capacidad de encarecer insumos clave o reducir la calidad/disponibilidad de suministros."
+          },
+          {
+            left: "Amenaza de nuevos entrantes (Fuerza 3)",
+            right: "Ingreso de nuevos rivales condicionado por las barreras de entrada a la industria."
+          },
+          {
+            left: "Amenaza de productos sustitutos (Fuerza 4)",
+            right: "Alternativas de otros sectores que satisfacen una función o necesidad similar."
+          },
+          {
+            left: "Estrategia de liderazgo en costos",
+            right: "Lograr la estructura de costos más baja de la industria frente a los competidores."
+          },
+          {
+            left: "Estrategias de diferenciación y enfoque",
+            right: "Ofrecer algo percibido como único en el sector, o concentrarse en un segmento específico."
+          }
+        ],
+        explanation: "Según Michael Porter, el atractivo de una industria depende de cómo las cuatro fuerzas laterales inciden sobre la rivalidad entre competidores existentes (Fuerza 5). Frente a ello, la empresa se posiciona mediante liderazgo en costos, diferenciación o enfoque."
+      },
+
+      // #2 — Cadena de Valor (Completar gráfico)
+      {
+        uid: "q2_diag",
+        questionId: 2,
+        isPrimary18: true,
+        type: "diagram_drop",
+        boardType: "cadena_valor",
+        title: "Esquema interactivo: Cadena de Valor de Porter",
+        instruction: "Arrastrá cada pieza (o hacé clic en una ficha y luego en el casillero vacío) para reconstruir el diagrama completo de la Cadena de Valor.",
+        zones: [
+          { answer: "Actividades de soporte", clue: "Infraestructura, Gestión de RR.HH., Desarrollo de tecnología y Compras" },
+          { answer: "Logística de entrada", clue: "1ª primaria: recepción y almacenamiento de insumos" },
+          { answer: "Operaciones", clue: "2ª primaria: transformación en producto/servicio" },
+          { answer: "Logística de salida", clue: "3ª primaria: distribución física al comprador" },
+          { answer: "Marketing y ventas", clue: "4ª primaria: inducción y canal comercial" },
+          { answer: "Servicio", clue: "5ª primaria: soporte posventa para mantener valor" },
+          { answer: "Margen", clue: "Valor que el cliente está dispuesto a pagar − costo total de actividades" }
+        ],
+        explanation: "La Cadena de Valor desagrega la empresa en 5 actividades primarias secuenciales respaldadas transversalmente por 4 actividades de soporte, apuntando a generar Margen (valor percibido y pagado por el cliente menos costos de ejecutar las actividades)."
+      },
+
+      // #3 — Toma de decisiones racional (Asociar concepto)
+      {
+        uid: "q3_concept",
+        questionId: 3,
+        isPrimary18: true,
+        type: "concept_match",
+        title: "Toma de decisiones racional, factor limitante y evaluación",
+        instruction: "Elegí el concepto exacto que corresponde a cada definición sobre la racionalidad en las decisiones.",
+        optionsPool: [
+          "Factor limitante",
+          "Racionalidad limitada / limitaciones",
+          "Investigación y análisis",
+          "Experimentación",
+          "Experiencia"
+        ],
+        items: [
+          {
+            definition: "Obstáculo que se interpone en el logro de una meta deseada; identificarlo permite acotar y filtrar únicamente las alternativas viables para superarlo.",
+            answer: "Factor limitante"
+          },
+          {
+            definition: "Reconoce que rara vez se pueden identificar todas las alternativas, que el pasado no puede modificarse y que las decisiones operan hacia un futuro con incertidumbre.",
+            answer: "Racionalidad limitada / limitaciones"
+          },
+          {
+            definition: "Enfoque de selección que descompone el problema en sus partes y emplea modelos, simulaciones o relaciones cuantitativas/cualitativas antes de decidir.",
+            answer: "Investigación y análisis"
+          },
+          {
+            definition: "Enfoque que consiste en probar una alternativa en la práctica (por ejemplo, una prueba piloto de mercado o prototipo) y observar qué sucede.",
+            answer: "Experimentación"
+          }
+        ],
+        explanation: "La toma de decisiones racional ordena la búsqueda de metas, pero está acotada por la incertidumbre futura y la imposibilidad de evaluar infinitas opciones. El principio del factor limitante filtra las alternativas factibles, que luego se eligen mediante experiencia, experimentación o investigación y análisis."
+      },
+
+      // #4 — Decisiones programadas y no programadas (Unir con flechas)
+      {
+        uid: "q4_arrow",
+        questionId: 4,
+        isPrimary18: true,
+        type: "arrow_connect",
+        title: "Decisiones programadas vs. no programadas",
+        instruction: "Conectá cada elemento de la Columna A con su correspondencia organizacional en la Columna B.",
+        pairs: [
+          {
+            left: "Decisiones programadas",
+            right: "Se resuelven aplicando reglas, políticas o procedimientos preestablecidos."
+          },
+          {
+            left: "Decisiones no programadas",
+            right: "Exigen análisis y tratamiento específico por ser situaciones inéditas o no recurrentes."
+          },
+          {
+            left: "Niveles jerárquicos inferiores",
+            right: "Predominan problemas estructurados, rutinarios y repetitivos."
+          },
+          {
+            left: "Niveles jerárquicos superiores",
+            right: "Predominan problemas no estructurados, complejos o ambiguos (ej. estrategia)."
+          }
+        ],
+        explanation: "Existe una relación directa entre nivel organizacional, estructura del problema y tipo de decisión: la alta dirección enfrenta mayormente problemas no estructurados con decisiones no programadas, mientras que los niveles operativos resuelven problemas estructurados con decisiones programadas."
+      },
+
+      // #5 — Certidumbre, incertidumbre y riesgo (Completar definición)
+      {
+        uid: "q5_fill",
+        questionId: 5,
+        isPrimary18: true,
+        type: "fill_blanks",
+        title: "Condiciones de certidumbre, riesgo e incertidumbre",
+        instruction: "Completá los espacios en blanco seleccionando los términos precisos del banco de palabras.",
+        segments: [
+          "En condiciones de ",
+          { answer: "certidumbre" },
+          " las personas conocen con seguridad los resultados gracias a información confiable y relaciones ",
+          { answer: "causa-efecto" },
+          " claras. En cambio, bajo condiciones de ",
+          { answer: "riesgo" },
+          " la información es real pero incompleta, por lo que se recurre a estimar ",
+          { answer: "probabilidades objetivas" },
+          ". Finalmente, en condiciones de ",
+          { answer: "incertidumbre" },
+          " existe escasez de datos confiables e inseguridad sobre si cambiará la situación o cómo interactuarán las variables."
+        ],
+        distractors: ["reglas programadas", "certeza absoluta"],
+        explanation: "La diferencia clave entre los tres escenarios radica en la calidad/completitud de la información y la previsibilidad: certeza conocida (certidumbre), datos reales incompletos con probabilidades objetivas (riesgo) y base de datos precaria con interacción impredecible de variables (incertidumbre)."
+      },
+
+      // #6 — División organizacional y ámbitos (Completar definición)
+      {
+        uid: "q6_fill",
+        questionId: 6,
+        isPrimary18: true,
+        type: "fill_blanks",
+        title: "División organizacional y ámbitos estrechos vs. amplios",
+        instruction: "Completá la síntesis conceptual eligiendo las palabras clave correctas.",
+        segments: [
+          "La división organizacional agrupa actividades en ",
+          { answer: "departamentos" },
+          " sobre los cuales un gerente ejerce autoridad. Los ",
+          { answer: "ámbitos estrechos" },
+          " producen estructuras altas con supervisión cercana, pero implican mayores costos y distancia de comunicación. Los ",
+          { answer: "ámbitos amplios" },
+          " generan estructuras más horizontales y requieren políticas claras y ",
+          { answer: "delegación" },
+          ", con riesgo de sobrecargar al superior. La efectividad del ámbito depende de factores como la ",
+          { answer: "capacitación de los subordinados" },
+          ", claridad de planes y ritmo de cambio."
+        ],
+        distractors: ["unidades aisladas", "centralización rígida"],
+        explanation: "No existe un número único ideal de subordinados: los ámbitos estrechos elevan niveles y costos (con riesgo de intromisión), mientras que los amplios aplanan la pirámide exigiendo delegación efectiva, madurez del equipo y claridad de autoridad."
+      },
+
+      // #7 — Selección de personal (Asociar concepto)
+      {
+        uid: "q7_concept",
+        questionId: 7,
+        isPrimary18: true,
+        type: "concept_match",
+        title: "Proceso de selección: validez, confiabilidad e instrumentos",
+        instruction: "Identificá a qué requisito técnico o instrumento del proceso de selección corresponde cada descripción.",
+        optionsPool: [
+          "Validez",
+          "Confiabilidad",
+          "Centros de evaluación (Assessment Centers)",
+          "Entrevistas (estructuradas, semi y no estructuradas)",
+          "Pruebas o exámenes psicotécnicos/aptitud"
+        ],
+        items: [
+          {
+            definition: "Grado en que una prueba o instrumento mide realmente lo que pretende medir y permite predecir con acierto el desempeño en el puesto.",
+            answer: "Validez"
+          },
+          {
+            definition: "Precisión y consistencia de la medición: obtener resultados equivalentes al aplicar el instrumento repetidas veces en condiciones similares.",
+            answer: "Confiabilidad"
+          },
+          {
+            definition: "Técnica donde los candidatos participan en ejercicios y simulaciones de problemas gerenciales reales mientras son observados por varios evaluadores.",
+            answer: "Centros de evaluación (Assessment Centers)"
+          },
+          {
+            definition: "Instrumentos diseñados para medir inteligencia, pericia o aptitud técnica, intereses vocacionales y rasgos de personalidad.",
+            answer: "Pruebas o exámenes psicotécnicos/aptitud"
+          }
+        ],
+        explanation: "Elegir al candidato idóneo exige instrumentos que sean simultáneamente confiables (consistentes) y válidos (predictivos del éxito en el cargo), combinando entrevistas, baterías de pruebas y centros de evaluación."
+      },
+
+      // #8 — Estrategia de carrera profesional (Completar gráfico)
+      {
+        uid: "q8_diag",
+        questionId: 8,
+        isPrimary18: true,
+        type: "diagram_drop",
+        boardType: "carrera",
+        title: "Diagrama interactivo: Estrategia de carrera profesional",
+        instruction: "Ubicá las etapas faltantes en el flujo de planeación estratégica aplicada al desarrollo profesional individual.",
+        zones: [
+          { answer: "Metas personales y profesionales a largo plazo", clue: "Paso 2 luego de elaborar el perfil personal" },
+          { answer: "Condiciones: amenazas y oportunidades", clue: "Análisis externo del entorno laboral" },
+          { answer: "Fortalezas y debilidades personales", clue: "Diagnóstico interno del individuo" },
+          { answer: "Prueba de congruencia y elecciones estratégicas", clue: "Contrastar opciones profesionales antes de decidir rumbo" },
+          { answer: "Planes de contingencia", clue: "Alternativas de respaldo previas a la instrumentación" },
+          { answer: "Supervisión del progreso y realimentación", clue: "Lazo continuo de monitoreo y ajuste del plan" }
+        ],
+        explanation: "La estrategia de carrera aplica el análisis estratégico FODA a nivel personal: parte del perfil y metas de largo plazo, cruza amenazas/oportunidades con fortalezas/debilidades, pasa por la prueba de congruencia, baja a objetivos de corto plazo y contingencia, se instrumenta y se retroalimenta continuamente."
+      },
+
+      // #9 — Teoría X y Teoría Y (Completar definición)
+      {
+        uid: "q9_fill",
+        questionId: 9,
+        isPrimary18: true,
+        type: "fill_blanks",
+        title: "Motivación: Teoría X y Teoría Y de McGregor",
+        instruction: "Completá los enunciados contrastando los dos conjuntos de supuestos de Douglas McGregor.",
+        segments: [
+          "La ",
+          { answer: "motivación" },
+          " abarca los impulsos, deseos y necesidades que mueven a las personas a actuar. Según McGregor, la ",
+          { answer: "Teoría X" },
+          " es pesimista y rígida: supone que al ser humano promedio le disgusta trabajar, evita responsabilidades y requiere ",
+          { answer: "control externo" },
+          " o amenaza de castigo. Por el contrario, la ",
+          { answer: "Teoría Y" },
+          " es optimista y asume que el esfuerzo en el trabajo es natural, que las personas ejercen ",
+          { answer: "autodirección y autocontrol" },
+          " cuando se comprometen con las metas y aportan creatividad."
+        ],
+        distractors: ["recompensa inequitativa", "liderazgo laissez-faire"],
+        explanation: "McGregor aclara que Teoría X y Teoría Y no son recetas de acción sino supuestos acerca de la naturaleza humana que condicionan cómo el gerente diseña el control, la participación y el liderazgo."
+      },
+
+      // #10 — Enfoque de la Ruta-Meta (Completar gráfico)
+      {
+        uid: "q10_diag",
+        questionId: 10,
+        isPrimary18: true,
+        type: "diagram_drop",
+        boardType: "ruta_meta",
+        title: "Esquema interactivo: Enfoque de la Ruta-Meta",
+        instruction: "Completá las 6 cajas del modelo causal de eficacia del liderazgo Ruta-Meta.",
+        zones: [
+          { answer: "Características de los subordinados", clue: "Factor contingente superior (necesidades, capacidad, locus de control)" },
+          { answer: "Funciones del líder", clue: "Entrada izquierda: aclarar metas, guiar la ruta y quitar obstáculos" },
+          { answer: "Conducta del líder", clue: "Núcleo: instrumental, de apoyo, participativo u orientado al logro" },
+          { answer: "Condiciones de trabajo", clue: "Factor contingente inferior (estructura de tareas, grupo, autoridad)" },
+          { answer: "Subordinados motivados", clue: "Efecto intermedio logrado sobre el equipo" },
+          { answer: "Organización eficaz", clue: "Resultado final en el desempeño institucional" }
+        ],
+        explanation: "En el enfoque de la ruta-meta, el líder adapta su conducta (instrumental, de apoyo, participativa u orientada al logro) según las características de los subordinados y las condiciones de trabajo para despejar el camino hacia las metas, motivar al equipo y lograr una organización eficaz."
+      },
+
+      // #11 — APO (Completar definición)
+      {
+        uid: "q11_fill",
+        questionId: 11,
+        isPrimary18: true,
+        type: "fill_blanks",
+        title: "Administración por Objetivos (APO)",
+        instruction: "Completá la definición, evolución y debilidades de la APO con los conceptos exactos.",
+        segments: [
+          "La APO es un sistema administrativo ",
+          { answer: "integral y sistemático" },
+          " orientado a resultados para lograr metas organizacionales e individuales. Evolucionó hasta integrar ",
+          { answer: "subsistemas" },
+          " clave (RR.HH., carrera, recompensas, presupuesto) y fomentar el ",
+          { answer: "autocontrol y autodirección" },
+          ". Entre sus debilidades por mala aplicación destacan usarla como ",
+          { answer: "técnica mecánica" },
+          " sin enseñar su filosofía, el ",
+          { answer: "cortoplacismo" },
+          ", la cuantificación excesiva y la inflexibilidad."
+        ],
+        distractors: ["rediseño radical", "autoridad funcional"],
+        explanation: "La APO alinea jerarquías de objetivos con planeación de la acción, instrumentación y evaluación, articulando los subsistemas gerenciales. Fracasa cuando se impone burocráticamente sin transmitir su filosofía de compromiso y autocontrol."
+      },
+
+      // #12 — Matriz BCG (Completar gráfico)
+      {
+        uid: "q12_diag",
+        questionId: 12,
+        isPrimary18: true,
+        type: "diagram_drop",
+        boardType: "bcg",
+        title: "Matriz interactiva: Portafolio BCG (2×2)",
+        instruction: "Ubicá los 4 cuadrantes de la Matriz BCG según la tasa de crecimiento de la industria y la participación relativa de mercado.",
+        zones: [
+          { answer: "Estrellas", clue: "Crecimiento ALTO · Participación FUERTE — Alto potencial y utilidades; exigen recursos para crecer" },
+          { answer: "Interrogantes", clue: "Crecimiento ALTO · Participación DÉBIL — Requieren inversión de capital para pasar a estrellas" },
+          { answer: "Vacas de liquidez", clue: "Crecimiento BAJO · Participación FUERTE — Bajo costo; generan efectivo para financiar otras UEN" },
+          { answer: "Perros", clue: "Crecimiento BAJO · Participación DÉBIL — Baja o nula rentabilidad" }
+        ],
+        explanation: "La Matriz BCG orienta la asignación de efectivo entre negocios cruzando crecimiento de la industria y posición competitiva relativa. Recordá mencionar en el examen su limitación principal: es un modelo simplista al reducirse solo a dos variables."
+      },
+
+      // #13 — Reingeniería (Completar definición)
+      {
+        uid: "q13_fill",
+        questionId: 13,
+        isPrimary18: true,
+        type: "fill_blanks",
+        title: "Reingeniería de la organización y sus 4 aspectos clave",
+        instruction: "Completá los conceptos esenciales de la reingeniería de procesos.",
+        segments: [
+          "La reingeniería consiste en repensar los ",
+          { answer: "fundamentos" },
+          " (qué hace la empresa y por qué) y ejecutar un ",
+          { answer: "rediseño radical" },
+          " desde cero para alcanzar ",
+          { answer: "mejoras espectaculares" },
+          " (no marginales) en medidas críticas contemporáneas como ",
+          { answer: "calidad, costos, rapidez y servicio" },
+          ", poniendo el foco en el sistema integral de ",
+          { answer: "procesos" },
+          " técnicos, humanos y administrativos."
+        ],
+        distractors: ["ajustes incrementales", "departamentos estancos"],
+        explanation: "Hammer y Champy definen la reingeniería por cuatro pilares: 1) repensar los fundamentos, 2) rediseño radical (reinventar, no parchar), 3) mejoras drásticas/espectaculares y 4) orientación integral a procesos de negocio."
+      },
+
+      // #14 — UEN (Asociar concepto)
+      {
+        uid: "q14_concept",
+        questionId: 14,
+        isPrimary18: true,
+        type: "concept_match",
+        title: "Unidades Estratégicas de Negocio (UEN)",
+        instruction: "Asociá cada enunciado con el aspecto correspondiente de las Unidades Estratégicas de Negocio.",
+        optionsPool: [
+          "Concepto y propósito de una UEN",
+          "Requisitos / atributos para ser UEN",
+          "Recaudo estratégico frente a las competencias centrales",
+          "Personal de asesoría (Staff)"
+        ],
+        items: [
+          {
+            definition: "Pequeños negocios o líneas bien diferenciadas establecidas como unidades autónomas dentro de una compañía mayor para administrarse como empresas independientes y no quedar opacadas.",
+            answer: "Concepto y propósito de una UEN"
+          },
+          {
+            definition: "Tener misión propia, grupo definido de competidores, planes integrales propios, manejo autónomo de recursos clave y un gerente responsable de resultados.",
+            answer: "Requisitos / atributos para ser UEN"
+          },
+          {
+            definition: "Equilibrar la autonomía operativa de cada unidad evitando que compitan destructivamente o descuiden las capacidades tecnológicas/productivas compartidas por toda la corporación.",
+            answer: "Recaudo estratégico frente a las competencias centrales"
+          }
+        ],
+        explanation: "Las UEN aseguran atención estratégica dedicada a cada línea de productos/mercado (con misión, rivales, recursos y gerente propios), cuidando siempre de no fragmentar las competencias centrales de la empresa matriz."
+      },
+
+      // #15 — Autoridad de línea, staff y funcional (Asociar concepto)
+      {
+        uid: "q15_concept",
+        questionId: 15,
+        isPrimary18: true,
+        type: "concept_match",
+        title: "Autoridad de línea, personal de staff y autoridad funcional",
+        instruction: "Seleccioná el tipo de relación o autoridad organizacional que describe cada caso.",
+        optionsPool: [
+          "Autoridad de línea",
+          "Personal de staff",
+          "Autoridad funcional",
+          "Ámbito de control amplio"
+        ],
+        items: [
+          {
+            definition: "Relación en la que un superior ejerce supervisión directa sobre un subordinado a lo largo de la cadena de mando (principio de escalonamiento), decidiendo y ejecutando en las operaciones.",
+            answer: "Autoridad de línea"
+          },
+          {
+            definition: "Naturaleza asesora: investiga, analiza opciones y brinda consejo especializado y aprendizaje organizacional a los gerentes de línea, sin mando operativo directo.",
+            answer: "Personal de staff"
+          },
+          {
+            definition: "Derecho que se delega en un individuo o departamento (por ej., Sistemas, Legales o Finanzas) para controlar procesos, prácticas o políticas específicas en otros departamentos.",
+            answer: "Autoridad funcional"
+          }
+        ],
+        explanation: "Recordá la distinción tripartita: la línea manda y opera directamente (escalonamiento); el staff asesora e investiga; y la autoridad funcional recorta un derecho acotado sobre políticas/procedimientos específicos en otras áreas (debe delimitarse bien para no romper la unidad de mando)."
+      },
+
+      // #16 — Enfoque sistémico de la integración de personal (Completar gráfico)
+      {
+        uid: "q16_diag",
+        questionId: 16,
+        isPrimary18: true,
+        type: "diagram_drop",
+        boardType: "integracion",
+        title: "Esquema interactivo: Enfoque sistémico de la integración de personal",
+        instruction: "Completá los nodos principales del sistema abierto de integración de personal (staffing).",
+        zones: [
+          { answer: "Planes empresariales y organizacionales", clue: "Punto de partida que define requerimientos de administradores" },
+          { answer: "Inventario de administradores", clue: "Relevamiento del talento actual disponible en la empresa" },
+          { answer: "Análisis de necesidades presentes y futuras", clue: "Brecha resultante entre requerimientos e inventario" },
+          { answer: "Reclutamiento, selección, colocación, promoción y separación", clue: "Núcleo operativo nutrido por fuentes internas y externas" },
+          { answer: "Evaluación, estrategia de carrera y capacitación/desarrollo", clue: "Crecimiento continuo del personal integrado" },
+          { answer: "Liderazgo y control", clue: "Funciones gerenciales subsecuentes impactadas por el staffing" }
+        ],
+        explanation: "El enfoque sistémico conecta los planes estratégicos y organizacionales con el inventario de talento para detectar brechas, activar fuentes internas/externas de reclutamiento y selección, impulsar el desarrollo/carrera y articularse con el entorno externo, las políticas internas y el liderazgo/control."
+      },
+
+      // #17 — Teoría de la equidad (Unir con flechas)
+      {
+        uid: "q17_arrow",
+        questionId: 17,
+        isPrimary18: true,
+        type: "arrow_connect",
+        title: "Teoría de la Equidad de J. Stacy Adams",
+        instruction: "Uní cada concepto o percepción de recompensa (Columna A) con sus consecuencias motivacionales y conductuales (Columna B).",
+        pairs: [
+          {
+            left: "Base de comparación de Adams",
+            right: "Juicio subjetivo entre Resultados/Insumos propios frente a Resultados/Insumos de otros."
+          },
+          {
+            left: "Recompensa inequitativa (subrecompensa)",
+            right: "Genera insatisfacción, menor producción (cantidad/calidad) o abandono de la organización."
+          },
+          {
+            left: "Recompensa equitativa",
+            right: "Tiende al mantenimiento del mismo nivel de producción."
+          },
+          {
+            left: "Recompensa más que equitativa",
+            right: "Puede inducir trabajo más intenso o la desestimación de la recompensa."
+          }
+        ],
+        explanation: "Para Adams, no solo importa el valor absoluto del premio sino la equidad percibida respecto al esfuerzo/insumos aportados en comparación con referentes internos o externos."
+      },
+
+      // #18 — Estilos de liderazgo (Asociar concepto)
+      {
+        uid: "q18_concept",
+        questionId: 18,
+        isPrimary18: true,
+        type: "concept_match",
+        title: "Estilos de liderazgo basados en el uso de la autoridad",
+        instruction: "Elegí el estilo clásico de liderazgo que corresponde a cada forma de ejercer la autoridad.",
+        optionsPool: [
+          "Líder autocrático",
+          "Líder democrático (o participativo)",
+          "Líder de rienda suelta (laissez-faire)",
+          "Líder transaccional burocrático"
+        ],
+        items: [
+          {
+            definition: "Concentra las decisiones, ordena e impone cumplimiento esperando obediencia estricta, sustentado en su capacidad de otorgar recompensas o aplicar castigos.",
+            answer: "Líder autocrático"
+          },
+          {
+            definition: "Consulta las acciones y decisiones con sus subordinados, escucha propuestas y fomenta activamente su participación e involucramiento en equipo.",
+            answer: "Líder democrático (o participativo)"
+          },
+          {
+            definition: "Utiliza muy poco su poder y otorga alto grado de independencia a los subordinados para que fijen sus propias metas y medios, facilitando información y recursos externos.",
+            answer: "Líder de rienda suelta (laissez-faire)"
+          }
+        ],
+        explanation: "La clasificación clásica según el uso de la autoridad distingue tres estilos: autocrático (mando unilateral), democrático/participativo (consulta y decisión compartida) y de rienda suelta (autonomía del grupo con soporte del líder)."
+      },
+
+      // BONUS #19 — Diagrama interactivo 5 Fuerzas de Porter (Q1)
+      {
+        uid: "q1_diag_bonus",
+        questionId: 1,
+        isPrimary18: false,
+        type: "diagram_drop",
+        boardType: "porter_5",
+        title: "Diagrama interactivo: Las 5 Fuerzas de Porter",
+        instruction: "Ubicá cada una de las 5 fuerzas competitivas en su posición del esquema clásico de Porter.",
+        zones: [
+          { answer: "Amenaza de nuevos competidores (Fuerza 3)", clue: "Eje superior: condicionado por barreras de entrada" },
+          { answer: "Poder de negociación de proveedores (Fuerza 2)", clue: "Eje izquierdo: provisión e insumos del sector" },
+          { answer: "Rivalidad entre competidores existentes (Fuerza 5)", clue: "Núcleo central donde convergen las demás fuerzas" },
+          { answer: "Poder de negociación de clientes (Fuerza 1)", clue: "Eje derecho: compradores y exigencia precio/calidad" },
+          { answer: "Amenaza de productos sustitutos (Fuerza 4)", clue: "Eje inferior: bienes o servicios alternativos" }
+        ],
+        explanation: "En el gráfico de Porter, la Fuerza 5 (Rivalidad entre competidores existentes) ocupa el centro y recibe la presión combinada de proveedores (izq.), clientes (der.), nuevos competidores (arriba) y sustitutos (abajo)."
+      },
+
+      // BONUS #20 — Diagrama interactivo Decisiones y Jerarquía (Q4)
+      {
+        uid: "q4_diag_bonus",
+        questionId: 4,
+        isPrimary18: false,
+        type: "diagram_drop",
+        boardType: "decisiones_jer",
+        title: "Diagrama interactivo: Jerarquía, Problemas y Decisiones",
+        instruction: "Completá la correspondencia entre niveles jerárquicos, naturaleza de los problemas y tipos de decisiones.",
+        zones: [
+          { answer: "Problemas no estructurados", clue: "Nivel superior — situaciones ambiguas, nuevas o estratégicas" },
+          { answer: "Decisiones no programadas", clue: "Nivel superior — requieren soluciones a medida" },
+          { answer: "Problemas estructurados", clue: "Nivel inferior — situaciones rutinarias y repetitivas" },
+          { answer: "Decisiones programadas", clue: "Nivel inferior — resueltas con procedimientos, reglas o políticas" }
+        ],
+        explanation: "A medida que se asciende en la pirámide organizacional disminuyen los problemas estructurados y las decisiones programadas, y aumentan los problemas no estructurados y las decisiones no programadas."
+      },
+
+      // BONUS #21 — Comportamientos del líder Ruta-Meta (Unir con flechas - Q10)
+      {
+        uid: "q10_arrow_bonus",
+        questionId: 10,
+        isPrimary18: false,
+        type: "arrow_connect",
+        title: "Los 4 comportamientos del líder en el Enfoque Ruta-Meta",
+        instruction: "Uní cada comportamiento de liderazgo del enfoque Ruta-Meta con su conducta característica.",
+        pairs: [
+          {
+            left: "Liderazgo instrumental (o directivo)",
+            right: "Da pautas específicas a los subordinados, aclara qué se espera y estructura las tareas."
+          },
+          {
+            left: "Liderazgo de apoyo",
+            right: "Muestra consideración por el bienestar y las necesidades de los subordinados, creando clima agradable."
+          },
+          {
+            left: "Liderazgo participativo",
+            right: "Consulta con los subordinados, solicita sus sugerencias y las toma en cuenta antes de decidir."
+          },
+          {
+            left: "Liderazgo orientado al logro",
+            right: "Establece metas desafiantes, busca mejoras en el desempeño y confía en que alcanzarán altos estándares."
+          }
+        ],
+        explanation: "Robert House / el enfoque Ruta-Meta distingue estos cuatro estilos que un mismo líder puede alternar según la madurez/características del subordinado y cuán estructurada o ambigua sea la tarea."
+      }
+    ];
+
+    // Estado del Modo Quiz
+    let quizScope = "ronda18"; // "ronda18" | "todas21" | "rapida6" | nombre de unidad | "reinforce"
+    let quizTypeFilter = "todas"; // "todas" | "fill_blanks" | "concept_match" | "arrow_connect" | "diagram_drop"
+    let activeQuizList = [];
+    let currentQuizIdx = 0;
+    let quizStates = {}; // uid -> estado interactivo y resultado de corrección
+    let customReinforceUIDs = null;
+
+    function getQuestionById(qid) {
+      return QUESTIONS_BANK.find((q) => q.id === qid);
+    }
+
+    function createInitialActivityState(act) {
+      if (act.type === "fill_blanks") {
+        const answers = act.segments.filter((s) => typeof s === "object").map((s) => s.answer);
+        const bank = shuffleArray([...answers, ...(act.distractors || [])]);
+        return {
+          checked: false,
+          isPerfect: false,
+          scoreParts: 0,
+          totalParts: answers.length,
+          slots: new Array(answers.length).fill(null), // guarda índice en bank
+          activeSlot: 0,
+          bank
+        };
+      }
+
+      if (act.type === "concept_match") {
+        const subOptions = act.items.map(() => shuffleArray(act.optionsPool));
+        return {
+          checked: false,
+          isPerfect: false,
+          scoreParts: 0,
+          totalParts: act.items.length,
+          selected: new Array(act.items.length).fill(null), // guarda string elegido
+          subOptions
+        };
+      }
+
+      if (act.type === "arrow_connect") {
+        const rightOrder = shuffleArray(act.pairs.map((_, idx) => idx));
+        return {
+          checked: false,
+          isPerfect: false,
+          scoreParts: 0,
+          totalParts: act.pairs.length,
+          rightOrder, // rightPos -> originalPairIdx
+          links: {}, // leftIdx -> rightPos
+          pendingLeft: null,
+          pendingRight: null
+        };
+      }
+
+      if (act.type === "diagram_drop") {
+        const bank = shuffleArray(act.zones.map((z) => z.answer));
+        return {
+          checked: false,
+          isPerfect: false,
+          scoreParts: 0,
+          totalParts: act.zones.length,
+          slots: new Array(act.zones.length).fill(null), // guarda chipIdx
+          selectedChip: null,
+          bank
+        };
+      }
+
+      return { checked: false, isPerfect: false, scoreParts: 0, totalParts: 1 };
+    }
+
+    function buildQuizRound(preserveOrder = false) {
+      let pool = [];
+
+      if (quizScope === "reinforce" && Array.isArray(customReinforceUIDs) && customReinforceUIDs.length > 0) {
+        pool = QUIZ_ACTIVITIES.filter((a) => customReinforceUIDs.includes(a.uid));
+      } else if (quizScope === "ronda18") {
+        pool = QUIZ_ACTIVITIES.filter((a) => a.isPrimary18);
+      } else if (quizScope === "todas21") {
+        pool = [...QUIZ_ACTIVITIES];
+      } else if (quizScope === "rapida6") {
+        const base = quizTypeFilter === "todas"
+          ? QUIZ_ACTIVITIES
+          : QUIZ_ACTIVITIES.filter((a) => a.type === quizTypeFilter);
+        pool = shuffleArray(base).slice(0, 6);
+      } else {
+        // Filtro por unidad específica (incluye las primarias + bonus de esa unidad)
+        pool = QUIZ_ACTIVITIES.filter((a) => {
+          const q = getQuestionById(a.questionId);
+          return q && q.unit === quizScope;
+        });
+      }
+
+      if (quizTypeFilter !== "todas" && quizScope !== "rapida6") {
+        pool = pool.filter((a) => a.type === quizTypeFilter);
+      }
+
+      if (!preserveOrder && quizScope !== "rapida6") {
+        pool = [...pool].sort((a, b) => a.questionId - b.questionId);
+      }
+
+      activeQuizList = pool;
+      currentQuizIdx = 0;
+      quizStates = {};
+      activeQuizList.forEach((act) => {
+        quizStates[act.uid] = createInitialActivityState(act);
+      });
+
+      document.getElementById("quiz-summary-container").innerHTML = "";
+      renderQuizFilters();
+      renderQuizHeaderAndStage();
+    }
+
+    function setQuizScope(scope) {
+      customReinforceUIDs = null;
+      quizScope = scope;
+      buildQuizRound(true);
+    }
+
+    function setQuizTypeFilter(typeKey) {
+      quizTypeFilter = typeKey;
+      buildQuizRound(true);
+    }
+
+    function shuffleQuizRound() {
+      activeQuizList = shuffleArray(activeQuizList);
+      currentQuizIdx = 0;
+      activeQuizList.forEach((act) => {
+        quizStates[act.uid] = createInitialActivityState(act);
+      });
+      document.getElementById("quiz-summary-container").innerHTML = "";
+      renderQuizHeaderAndStage();
+    }
+
+    function resetQuizRound() {
+      activeQuizList.forEach((act) => {
+        quizStates[act.uid] = createInitialActivityState(act);
+      });
+      currentQuizIdx = 0;
+      document.getElementById("quiz-summary-container").innerHTML = "";
+      renderQuizHeaderAndStage();
+    }
+
+    function resetSingleQuizActivity() {
+      const act = activeQuizList[currentQuizIdx];
+      if (!act) return;
+      quizStates[act.uid] = createInitialActivityState(act);
+      renderQuizHeaderAndStage();
+    }
+
+    function goToQuizStep(idx) {
+      if (idx < 0 || idx >= activeQuizList.length) return;
+      currentQuizIdx = idx;
+      renderQuizHeaderAndStage();
+    }
+
+    function renderQuizFilters() {
+      const scopeEl = document.getElementById("quiz-scope-pills");
+      const typeEl = document.getElementById("quiz-type-pills");
+
+      const scopes = [
+        { key: "ronda18", label: "Ronda completa (18 preguntas)" },
+        { key: "todas21", label: `Todas las actividades (${QUIZ_ACTIVITIES.length})` },
+        { key: "rapida6", label: "⚡ Tanda rápida (6 al azar)" },
+        { key: "Unidad 2: Planeación", label: "Unidad 2: Planeación" },
+        { key: "Unidad 3: Organización", label: "Unidad 3: Organización" },
+        { key: "Unidad 4: Integración de personal", label: "Unidad 4: Integración" },
+        { key: "Unidad 5: Dirección", label: "Unidad 5: Dirección" }
+      ];
+
+      scopeEl.innerHTML =
+        `<span class="quiz-filter-label">Alcance:</span>` +
+        scopes
+          .map(
+            (s) => `
+            <button
+              type="button"
+              class="unit-pill ${quizScope === s.key ? "active" : ""}"
+              onclick="setQuizScope('${escapeHTML(s.key)}')"
+            >${escapeHTML(s.label)}</button>`
+          )
+          .join("");
+
+      const types = [
+        { key: "todas", label: "Todas las dinámicas" },
+        { key: "fill_blanks", label: "✍️ Completar definición" },
+        { key: "concept_match", label: "🗂️ Asociar concepto" },
+        { key: "arrow_connect", label: "🔗 Unir con flechas" },
+        { key: "diagram_drop", label: "🧩 Completar gráfico" }
+      ];
+
+      typeEl.innerHTML =
+        `<span class="quiz-filter-label">Dinámica:</span>` +
+        types
+          .map(
+            (t) => `
+            <button
+              type="button"
+              class="unit-pill ${quizTypeFilter === t.key ? "active" : ""}"
+              onclick="setQuizTypeFilter('${t.key}')"
+            >${t.label}</button>`
+          )
+          .join("");
+    }
+
+    function renderQuizHeaderAndStage() {
+      const total = activeQuizList.length;
+      let checkedCount = 0;
+      let okCount = 0;
+      let badCount = 0;
+
+      activeQuizList.forEach((act) => {
+        const st = quizStates[act.uid];
+        if (st && st.checked) {
+          checkedCount++;
+          if (st.isPerfect) okCount++;
+          else badCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+      document.getElementById("quiz-progress-fill").style.width = `${pct}%`;
+      document.getElementById("quiz-stat-progress").textContent = `${checkedCount} / ${total} verificadas`;
+      document.getElementById("quiz-stat-ok").textContent = `✔ ${okCount} impecables`;
+      document.getElementById("quiz-stat-bad").textContent = `✖ ${badCount} a reforzar`;
+
+      const stepNav = document.getElementById("quiz-step-nav");
+      stepNav.innerHTML = activeQuizList
+        .map((act, idx) => {
+          const st = quizStates[act.uid];
+          const classes = ["step-dot"];
+          if (idx === currentQuizIdx) classes.push("current");
+          if (st && st.checked) {
+            classes.push(st.isPerfect ? "done-ok" : "done-bad");
+          }
+          return `<button type="button" class="${classes.join(" ")}" title="Pregunta #${act.questionId}: ${escapeHTML(act.title)}" onclick="goToQuizStep(${idx})">${idx + 1}</button>`;
+        })
+        .join("");
+
+      const stageContainer = document.getElementById("quiz-stage-container");
+      if (total === 0) {
+        stageContainer.innerHTML = `
+          <div class="empty-state">
+            <p><strong>No hay actividades para la combinación seleccionada de unidad y dinámica.</strong></p>
+            <p style="margin-top:0.35rem; font-size:0.88rem;">Seleccioná «Todas las dinámicas» o «Ronda completa (18 preguntas)» para continuar.</p>
+          </div>`;
+        return;
+      }
+
+      const act = activeQuizList[currentQuizIdx];
+      const st = quizStates[act.uid];
+      const qRef = getQuestionById(act.questionId);
+      const typeMeta = QUIZ_TYPE_META[act.type];
+
+      let bodyHTML = "";
+      if (act.type === "fill_blanks") bodyHTML = renderFillBlanksBody(act, st);
+      else if (act.type === "concept_match") bodyHTML = renderConceptMatchBody(act, st);
+      else if (act.type === "arrow_connect") bodyHTML = renderArrowConnectBody(act, st);
+      else if (act.type === "diagram_drop") bodyHTML = renderDiagramDropBody(act, st);
+
+      const feedbackHTML = st.checked ? renderQuizFeedbackBlock(act, st, qRef) : "";
+
+      const prevBtn = currentQuizIdx > 0
+        ? `<button type="button" class="btn btn-secondary" onclick="goToQuizStep(${currentQuizIdx - 1})">← Anterior</button>`
+        : `<span></span>`;
+
+      const nextBtn = currentQuizIdx < total - 1
+        ? `<button type="button" class="btn btn-secondary" onclick="goToQuizStep(${currentQuizIdx + 1})">Siguiente →</button>`
+        : `<button type="button" class="btn btn-outline-accent" onclick="finishAndShowQuizSummary()">🏁 Ver resumen final</button>`;
+
+      stageContainer.innerHTML = `
+        <article class="quiz-card">
+          <div class="q-header">
+            <div class="q-badges">
+              <span class="badge badge-num">Ejercicio ${currentQuizIdx + 1} de ${total}</span>
+              <span class="badge badge-unit">Pregunta #${act.questionId} · ${escapeHTML(qRef ? qRef.unit : "")}</span>
+              <span class="badge badge-type">${typeMeta.label}</span>
+            </div>
+          </div>
+
+          <h3 class="q-title">${escapeHTML(act.title)}</h3>
+          <div class="quiz-hint">💡 ${escapeHTML(act.instruction)}</div>
+
+          ${bodyHTML}
+
+          ${feedbackHTML}
+
+          <div class="quiz-card-footer">
+            <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+              <button
+                type="button"
+                class="btn btn-primary"
+                onclick="checkCurrentQuizActivity()"
+                ${st.checked ? "disabled style='opacity:0.55; cursor:default;'" : ""}
+              >
+                ✔ Comprobar respuesta
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="resetSingleQuizActivity()">
+                ↺ Reiniciar ejercicio
+              </button>
+            </div>
+
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              ${prevBtn}
+              ${nextBtn}
+            </div>
+          </div>
+        </article>
+      `;
+
+      if (act.type === "arrow_connect") {
+        requestAnimationFrame(() => drawActiveArrowLines());
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 1) RENDER & HANDLERS: COMPLETAR DEFINICIÓN (fill_blanks)
+    // -------------------------------------------------------------------------
+    function renderFillBlanksBody(act, st) {
+      let slotCounter = 0;
+      const paragraphHTML = act.segments
+        .map((seg) => {
+          if (typeof seg === "string") return escapeHTML(seg);
+          const sIdx = slotCounter++;
+          const bankIdx = st.slots[sIdx];
+          const chosenWord = bankIdx !== null ? st.bank[bankIdx] : null;
+
+          if (!st.checked) {
+            const cls = ["cloze-slot"];
+            if (chosenWord) cls.push("filled");
+            if (st.activeSlot === sIdx) cls.push("active-slot");
+            const label = chosenWord ? `${escapeHTML(chosenWord)} ✕` : `(${sIdx + 1}) ______`;
+            return `<button type="button" class="${cls.join(" ")}" onclick="clickClozeSlot(${sIdx})">${label}</button>`;
+          } else {
+            const isOk = chosenWord === seg.answer;
+            const cls = isOk ? "cloze-slot slot-ok" : "cloze-slot slot-bad";
+            const shown = chosenWord ? escapeHTML(chosenWord) : "(sin completar)";
+            const fix = isOk ? "" : `<span class="cloze-correction">✔ ${escapeHTML(seg.answer)}</span>`;
+            return `<span class="${cls}">${isOk ? "✔" : "✖"} ${shown}</span>${fix}`;
+          }
+        })
+        .join("");
+
+      const usedIndices = new Set(st.slots.filter((v) => v !== null));
+      const chipsHTML = st.bank
+        .map((word, bIdx) => {
+          const isUsed = usedIndices.has(bIdx);
+          return `
+            <button
+              type="button"
+              class="word-chip ${isUsed ? "used" : ""}"
+              ${isUsed || st.checked ? "disabled" : ""}
+              onclick="selectWordChip(${bIdx})"
+            >${escapeHTML(word)}</button>`;
+        })
+        .join("");
+
+      return `
+        <div class="cloze-box">${paragraphHTML}</div>
+        <div class="word-bank">
+          <div class="word-bank-title">Banco de palabras clave (incluye distractores):</div>
+          ${chipsHTML}
+        </div>
+      `;
+    }
+
+    function clickClozeSlot(slotIdx) {
+      const act = activeQuizList[currentQuizIdx];
+      const st = quizStates[act.uid];
+      if (!st || st.checked) return;
+
+      if (st.slots[slotIdx] !== null) {
+        st.slots[slotIdx] = null;
+      }
+      st.activeSlot = slotIdx;
+      renderQuizHeaderAndStage();
+    }
+
+    function selectWordChip(bankIdx) {
+      const act = activeQuizList[currentQuizIdx];
+      const st = quizStates[act.uid];
+      if (!st || st.checked) return;
+
+      let target = st.activeSlot;
+      if (target === null || target >= st.slots.length) {
+        target = st.slots.findIndex((v) => v === null);
+      }
+      if (target === -1) return;
+
+      st.slots[target] = bankIdx;
+      const nextEmpty = st.slots.findIndex((v, i) => v === null && i > target);
+      const anyEmpty = st.slots.findIndex((v) => v === null);
+      st.activeSlot = nextEmpty !== -1 ? nextEmpty : (anyEmpty !== -1 ? anyEmpty : target);
+      renderQuizHeaderAndStage();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2) RENDER & HANDLERS: ASOCIAR CONCEPTO CON DEFINICIÓN (concept_match)
+    // -------------------------------------------------------------------------
+    function renderConceptMatchBody(act, st) {
+      const cardsHTML = act.items
+        .map((item, subIdx) => {
+          const picked = st.selected[subIdx];
+          let cardClass = "concept-subcard";
+          if (st.checked) {
+            cardClass += picked === item.answer ? " sub-ok" : " sub-bad";
+          }
+
+          const opts = st.subOptions[subIdx]
+            .map((optStr, optIdx) => {
+              let btnClass = "concept-opt-btn";
+              if (!st.checked) {
+                if (picked === optStr) btnClass += " chosen";
+              } else {
+                if (optStr === item.answer) btnClass += " opt-correct";
+                else if (picked === optStr && picked !== item.answer) btnClass += " opt-wrong";
+              }
+              return `
+                <button
+                  type="button"
+                  class="${btnClass}"
+                  ${st.checked ? "disabled" : ""}
+                  onclick="pickConceptOption(${subIdx}, ${optIdx})"
+                >${escapeHTML(optStr)}</button>`;
+            })
+            .join("");
+
+          return `
+            <div class="${cardClass}">
+              <div class="concept-def-text"><strong>${subIdx + 1}.</strong> ${escapeHTML(item.definition)}</div>
+              <div class="concept-options">${opts}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      return `<div class="concept-cards-list">${cardsHTML}</div>`;
+    }
+
+    function pickConceptOption(subIdx, optIdx) {
+      const act = activeQuizList[currentQuizIdx];
+      const st = quizStates[act.uid];
+      if (!st || st.checked) return;
+
+      st.selected[subIdx] = st.subOptions[subIdx][optIdx];
+      renderQuizHeaderAndStage();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3) RENDER & HANDLERS: UNIR CON FLECHAS (arrow_connect)
+    // -------------------------------------------------------------------------
+    function renderArrowConnectBody(act, st) {
+      // Construir mapa inverso rightPos -> leftIdx
+      const rightToLeft = {};
+      Object.keys(st.links).forEach((lKey) => {
+        const lIdx = Number(lKey);
+        const rPos = st.links[lIdx];
+        rightToLeft[rPos] = lIdx;
+      });
+
+      const leftHTML = act.pairs
+        .map((pair, lIdx) => {
+          const linkedRPos = st.links[lIdx];
+          const isLinked = linkedRPos !== undefined;
+          const color = PAIR_COLORS[lIdx % PAIR_COLORS.length];
+          let cls = "arrow-item";
+          let styleAttr = "";
+          let fixNote = "";
+
+          if (!st.checked) {
+            if (st.pendingLeft === lIdx) cls += " active-pick";
+            else if (isLinked) styleAttr = `border-color:${color};`;
+          } else {
+            const chosenOrigIdx = isLinked ? st.rightOrder[linkedRPos] : -1;
+            const ok = chosenOrigIdx === lIdx;
+            cls += ok ? " paired-ok" : " paired-bad";
+            if (!ok) {
+              fixNote = `<span class="arrow-fix-note">✔ Par correcto: ${escapeHTML(pair.right)}</span>`;
+            }
+          }
+
+          const badge = isLinked
+            ? `<span class="pair-badge" style="background:${st.checked ? (st.rightOrder[linkedRPos] === lIdx ? "var(--success)" : "var(--danger)") : color};">${lIdx + 1}</span>`
+            : `<span class="pair-badge" style="background:var(--text-muted); opacity:0.65;">${lIdx + 1}</span>`;
+
+          return `
+            <button
+              type="button"
+              class="${cls}"
+              style="${styleAttr}"
+              id="arrow-left-${lIdx}"
+              ${st.checked ? "disabled" : ""}
+              onclick="clickArrowItem('left', ${lIdx})"
+            >
+              <span>${badge} <strong>${escapeHTML(pair.left)}</strong>${fixNote}</span>
+              <span class="arrow-dot" id="dot-left-${lIdx}" style="${isLinked && !st.checked ? `background:${color}; border-color:${color};` : ""}"></span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const rightHTML = st.rightOrder
+        .map((origIdx, rPos) => {
+          const pairObj = act.pairs[origIdx];
+          const linkedLeft = rightToLeft[rPos];
+          const isLinked = linkedLeft !== undefined;
+          const color = isLinked ? PAIR_COLORS[linkedLeft % PAIR_COLORS.length] : "";
+          let cls = "arrow-item";
+          let styleAttr = "";
+
+          if (!st.checked) {
+            if (st.pendingRight === rPos) cls += " active-pick";
+            else if (isLinked) styleAttr = `border-color:${color};`;
+          } else if (isLinked) {
+            const ok = origIdx === linkedLeft;
+            cls += ok ? " paired-ok" : " paired-bad";
+          }
+
+          const badge = isLinked
+            ? `<span class="pair-badge" style="background:${st.checked ? (origIdx === linkedLeft ? "var(--success)" : "var(--danger)") : color};">${linkedLeft + 1}</span>`
+            : "";
+
+          return `
+            <button
+              type="button"
+              class="${cls}"
+              style="${styleAttr}"
+              id="arrow-right-${rPos}"
+              ${st.checked ? "disabled" : ""}
+              onclick="clickArrowItem('right', ${rPos})"
+            >
+              <span class="arrow-dot" id="dot-right-${rPos}" style="${isLinked && !st.checked ? `background:${color}; border-color:${color};` : ""}"></span>
+              <span style="flex:1;">${badge}${escapeHTML(pairObj.right)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="arrow-board" id="active-arrow-board">
+          <div class="arrow-col">
+            <div class="arrow-col-header">Columna A · Concepto / Fuerza / Situación</div>
+            ${leftHTML}
+          </div>
+          <svg class="arrow-svg-layer" id="active-arrow-svg" aria-hidden="true"></svg>
+          <div class="arrow-col">
+            <div class="arrow-col-header">Columna B · Efecto / Característica</div>
+            ${rightHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function clickArrowItem(side, idx) {
+      const act = activeQuizList[currentQuizIdx];
+      const st = quizStates[act.uid];
+      if (!st || st.checked) return;
+
+      if (side === "left") {
+        // Si ya estaba vinculado, lo desvincula y lo deja seleccionado para reconectar
+        if (st.links[idx] !== undefined) {
+          delete st.links[idx];
+        }
+        if (st.pendingRight !== null) {
+          // Eliminar cualquier vínculo previo que usara ese rightPos
+          Object.keys(st.links).forEach((k) => {
+            if (st.links[k] === st.pendingRight) delete st.links[k];
+          });
+          st.links[idx] = st.pendingRight;
+          st.pendingLeft = null;
+          st.pendingRight = null;
+        } else {
+          st.pendingLeft = st.pendingLeft === idx ? null : idx;
+        }
+      } else {
+        // side === "right"
+        // Si ya estaba vinculado y no hay pendingLeft, desvincularlo
+        let existingLeft = null;
+        Object.keys(st.links).forEach((k) => {
+          if (st.links[k] === idx) existingLeft = Number(k);
+        });
+
+        if (st.pendingLeft !== null) {
+          if (existingLeft !== null) delete st.links[existingLeft];
+          st.links[st.pendingLeft] = idx;
+          st.pendingLeft = null;
+          st.pendingRight = null;
+        } else {
+          if (existingLeft !== null) {
+            delete st.links[existingLeft];
+          }
+          st.pendingRight = st.pendingRight === idx ? null : idx;
+        }
+      }
+
+      renderQuizHeaderAndStage();
+    }
+
+    function drawActiveArrowLines() {
+      const svg = document.getElementById("active-arrow-svg");
+      const board = document.getElementById("active-arrow-board");
+      if (!svg || !board) return;
+
+      const act = activeQuizList[currentQuizIdx];
+      if (!act || act.type !== "arrow_connect") return;
+      const st = quizStates[act.uid];
+      if (!st) return;
+
+      const boardRect = board.getBoundingClientRect();
+      if (boardRect.width === 0 || window.innerWidth <= 720) {
+        svg.innerHTML = "";
+        return;
+      }
+
+      const paths = [];
+      Object.keys(st.links).forEach((lKey) => {
+        const lIdx = Number(lKey);
+        const rPos = st.links[lIdx];
+        const dotL = document.getElementById(`dot-left-${lIdx}`);
+        const dotR = document.getElementById(`dot-right-${rPos}`);
+        if (!dotL || !dotR) return;
+
+        const rL = dotL.getBoundingClientRect();
+        const rR = dotR.getBoundingClientRect();
+
+        const x1 = rL.left + rL.width / 2 - boardRect.left;
+        const y1 = rL.top + rL.height / 2 - boardRect.top;
+        const x2 = rR.left + rR.width / 2 - boardRect.left;
+        const y2 = rR.top + rR.height / 2 - boardRect.top;
+        const dx = Math.max(40, (x2 - x1) * 0.48);
+
+        let stroke = PAIR_COLORS[lIdx % PAIR_COLORS.length];
+        let dash = "";
+        if (st.checked) {
+          const isOk = st.rightOrder[rPos] === lIdx;
+          stroke = isOk ? "var(--success)" : "var(--danger)";
+          dash = isOk ? "" : `stroke-dasharray="6 4"`;
+        }
+
+        paths.push(
+          `<path d="M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round" ${dash} />`
+        );
+      });
+
+      svg.innerHTML = paths.join("");
+    }
+
+    // -------------------------------------------------------------------------
+    // 4) RENDER & HANDLERS: ARRASTRAR Y COMPLETAR GRÁFICOS (diagram_drop)
+    // -------------------------------------------------------------------------
+    function renderDropZoneHTML(act, st, zIdx, extraStyle = "") {
+      const zone = act.zones[zIdx];
+      const chipIdx = st.slots[zIdx];
+      const placedText = chipIdx !== null ? st.bank[chipIdx] : null;
+
+      if (!st.checked) {
+        const cls = ["drop-zone"];
+        if (placedText) cls.push("filled");
+        const content = placedText
+          ? `<span>${escapeHTML(placedText)} <small style="opacity:0.7;">✕</small></span>`
+          : `<span>+ Soltar o clic aquí</span><span class="dz-clue">${escapeHTML(zone.clue)}</span>`;
+        return `
+          <button
+            type="button"
+            class="${cls.join(" ")}"
+            style="${extraStyle}"
+            onclick="clickDropZone(${zIdx})"
+            ondragover="allowZoneDrop(event)"
+            ondragleave="leaveZoneDrop(event)"
+            ondrop="dropOnZone(event, ${zIdx})"
+          >${content}</button>`;
+      } else {
+        const isOk = placedText === zone.answer;
+        const cls = isOk ? "drop-zone dz-ok" : "drop-zone dz-bad";
+        const shown = placedText ? escapeHTML(placedText) : "(vacío)";
+        const fix = isOk ? "" : `<span class="dz-fix">✔ Era: ${escapeHTML(zone.answer)}</span>`;
+        return `
+          <div class="${cls}" style="${extraStyle}">
+            <span>${isOk ? "✔" : "✖"} ${shown}</span>
+            ${fix}
+          </div>`;
+      }
+    }
+
+    function renderDiagramDropBody(act, st) {
+      const usedSet = new Set(st.slots.filter((v) => v !== null));
+      const chipsHTML = st.bank
+        .map((label, cIdx) => {
+          const isUsed = usedSet.has(cIdx);
+          const isSel = st.selectedChip === cIdx;
+          const cls = ["diag-chip"];
+          if (isUsed) cls.push("used");
+          if (isSel) cls.push("selected-chip");
+          return `
+            <button
+              type="button"
+              class="${cls.join(" ")}"
+              draggable="${!isUsed && !st.checked}"
+              ${isUsed || st.checked ? "disabled" : ""}
+              ondragstart="dragStartChip(event, ${cIdx})"
+              onclick="clickDiagChip(${cIdx})"
+            >⠿ ${escapeHTML(label)}</button>`;
+        })
+        .join("");
+
+      let boardHTML = "";
+
+      if (act.boardType === "bcg") {
+        boardHTML = `
+          <div style="text-align:center; font-size:0.8rem; font-weight:800; color:var(--accent); margin-bottom:0.55rem;">
+            POSICIÓN COMPETITIVA RELATIVA (PARTICIPACIÓN DE MERCADO): &nbsp; ⬅ FUERTE (ALTA) &nbsp;·&nbsp; DÉBIL (BAJA) ➡
+          </div>
+          <div class="bcg-grid">
+            <div class="bcg-axis-y" style="display:flex; align-items:center; justify-content:center; writing-mode:vertical-rl; transform:rotate(180deg); font-size:0.78rem; font-weight:800; color:var(--accent); padding:0.4rem;">
+              CRECIMIENTO ALTA
+            </div>
+            <div class="bcg-quad-card">
+              <div class="bcg-quad-meta">Crecimiento Alto · Participación Fuerte</div>
+              ${renderDropZoneHTML(act, st, 0, "min-height:82px;")}
+            </div>
+            <div class="bcg-quad-card">
+              <div class="bcg-quad-meta">Crecimiento Alto · Participación Débil</div>
+              ${renderDropZoneHTML(act, st, 1, "min-height:82px;")}
+            </div>
+
+            <div class="bcg-axis-y" style="display:flex; align-items:center; justify-content:center; writing-mode:vertical-rl; transform:rotate(180deg); font-size:0.78rem; font-weight:800; color:var(--accent); padding:0.4rem;">
+              CRECIMIENTO BAJA
+            </div>
+            <div class="bcg-quad-card">
+              <div class="bcg-quad-meta">Crecimiento Bajo · Participación Fuerte</div>
+              ${renderDropZoneHTML(act, st, 2, "min-height:82px;")}
+            </div>
+            <div class="bcg-quad-card">
+              <div class="bcg-quad-meta">Crecimiento Bajo · Participación Débil</div>
+              ${renderDropZoneHTML(act, st, 3, "min-height:82px;")}
+            </div>
+          </div>`;
+      } else if (act.boardType === "cadena_valor") {
+        boardHTML = `
+          <div class="cadena-grid">
+            <div>
+              <div style="font-size:0.75rem; font-weight:800; color:var(--text-muted); margin-bottom:0.35rem; text-transform:uppercase;">Franjas superiores transversales</div>
+              ${renderDropZoneHTML(act, st, 0, "min-height:74px;")}
+              <div style="font-size:0.75rem; font-weight:800; color:var(--text-muted); margin:0.75rem 0 0.35rem; text-transform:uppercase;">Secuencia inferior de Actividades Primarias (1 → 5)</div>
+              <div class="cadena-primarias-row">
+                ${renderDropZoneHTML(act, st, 1, "min-height:105px;")}
+                ${renderDropZoneHTML(act, st, 2, "min-height:105px;")}
+                ${renderDropZoneHTML(act, st, 3, "min-height:105px;")}
+                ${renderDropZoneHTML(act, st, 4, "min-height:105px;")}
+                ${renderDropZoneHTML(act, st, 5, "min-height:105px;")}
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column;">
+              <div style="font-size:0.75rem; font-weight:800; color:var(--text-muted); margin-bottom:0.35rem; text-transform:uppercase; text-align:center;">Punta derecha</div>
+              ${renderDropZoneHTML(act, st, 6, "flex:1; min-height:140px;")}
+            </div>
+          </div>`;
+      } else if (act.boardType === "ruta_meta") {
+        boardHTML = `
+          <div style="display:flex; flex-direction:column; gap:0.55rem;">
+            <div style="max-width:340px; margin:0 auto; width:100%;">
+              ${renderDropZoneHTML(act, st, 0)}
+              <div class="flow-arrow-sep">↓</div>
+            </div>
+            <div class="rm-grid">
+              <div>${renderDropZoneHTML(act, st, 1, "min-height:76px;")}</div>
+              <div>${renderDropZoneHTML(act, st, 2, "min-height:86px; border-width:2.2px;")}</div>
+              <div>${renderDropZoneHTML(act, st, 4, "min-height:76px;")}</div>
+              <div>${renderDropZoneHTML(act, st, 5, "min-height:76px;")}</div>
+            </div>
+            <div style="max-width:340px; margin:0 auto; width:100%;">
+              <div class="flow-arrow-sep">↑</div>
+              ${renderDropZoneHTML(act, st, 3)}
+            </div>
+          </div>`;
+      } else if (act.boardType === "carrera") {
+        boardHTML = `
+          <div class="carrera-board-grid">
+            <div style="display:flex; flex-direction:column; gap:0.45rem;">
+              <div class="flow-static-node">1. Perfil personal</div>
+              <div class="flow-arrow-sep">↓</div>
+              ${renderDropZoneHTML(act, st, 0)}
+              <div class="flow-arrow-sep">↙ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↘</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                ${renderDropZoneHTML(act, st, 1)}
+                ${renderDropZoneHTML(act, st, 2)}
+              </div>
+              <div class="flow-arrow-sep">↘ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↙</div>
+              <div class="flow-static-node">3. Opciones profesionales</div>
+              <div class="flow-arrow-sep">↓</div>
+              ${renderDropZoneHTML(act, st, 3)}
+              <div class="flow-arrow-sep">↓</div>
+              <div class="flow-static-node">5. Objetivos y planes de acción a corto plazo</div>
+              <div class="flow-arrow-sep">↓</div>
+              ${renderDropZoneHTML(act, st, 4)}
+              <div class="flow-arrow-sep">↓</div>
+              <div class="flow-static-node">7. Instrumentación del plan de desarrollo profesional</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.45rem;">
+              <div style="font-size:0.75rem; font-weight:800; color:var(--accent); text-align:center;">↺ LAZO CONTINUO LATERAL</div>
+              ${renderDropZoneHTML(act, st, 5, "min-height:130px;")}
+            </div>
+          </div>`;
+      } else if (act.boardType === "integracion") {
+        boardHTML = `
+          <div class="integracion-board-grid">
+            <div class="flow-static-node" style="display:flex; align-items:center; justify-content:center;">Ambiente externo ⇄</div>
+            <div style="display:flex; flex-direction:column; gap:0.45rem;">
+              ${renderDropZoneHTML(act, st, 0)}
+              <div class="flow-arrow-sep">↓</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; align-items:center;">
+                <div class="flow-static-node">Cantidad y tipo de administradores requeridos</div>
+                ${renderDropZoneHTML(act, st, 1)}
+              </div>
+              <div class="flow-arrow-sep">↓</div>
+              ${renderDropZoneHTML(act, st, 2)}
+              <div class="flow-arrow-sep">↓ (Fuentes internas y externas)</div>
+              ${renderDropZoneHTML(act, st, 3)}
+              <div class="flow-arrow-sep">↓</div>
+              ${renderDropZoneHTML(act, st, 4)}
+              <div class="flow-arrow-sep">↓</div>
+              ${renderDropZoneHTML(act, st, 5)}
+            </div>
+            <div class="flow-static-node" style="display:flex; align-items:center; justify-content:center;">⇄ Condiciones internas y compensación</div>
+          </div>`;
+      } else if (act.boardType === "porter_5") {
+        boardHTML = `
+          <div style="display:flex; flex-direction:column; gap:0.55rem; align-items:center;">
+            <div style="max-width:360px; width:100%;">${renderDropZoneHTML(act, st, 0)}</div>
+            <div class="flow-arrow-sep">↓</div>
+            <div class="porter-board-mid">
+              ${renderDropZoneHTML(act, st, 1, "min-height:84px;")}
+              <div class="flow-arrow-sep">→</div>
+              ${renderDropZoneHTML(act, st, 2, "min-height:96px; border-width:2.3px;")}
+              <div class="flow-arrow-sep">←</div>
+              ${renderDropZoneHTML(act, st, 3, "min-height:84px;")}
+            </div>
+            <div class="flow-arrow-sep">↑</div>
+            <div style="max-width:360px; width:100%;">${renderDropZoneHTML(act, st, 4)}</div>
+          </div>`;
+      } else if (act.boardType === "decisiones_jer") {
+        boardHTML = `
+          <div class="dec-board-grid">
+            <div style="font-size:0.75rem; font-weight:800; color:var(--accent); text-align:center;">JERARQUÍA</div>
+            <div style="font-size:0.75rem; font-weight:800; color:var(--accent); text-align:center;">NATURALEZA DE PROBLEMAS</div>
+            <div style="font-size:0.75rem; font-weight:800; color:var(--accent); text-align:center;">TIPO DE DECISIONES</div>
+
+            <div class="flow-static-node">▲ Nivel Superior</div>
+            ${renderDropZoneHTML(act, st, 0, "min-height:76px;")}
+            ${renderDropZoneHTML(act, st, 1, "min-height:76px;")}
+
+            <div style="grid-column: 1 / -1; text-align:center; font-size:0.8rem; color:var(--text-muted); padding:0.2rem 0;">
+              ↕ Transición gradual en niveles intermedios ↕
+            </div>
+
+            <div class="flow-static-node">▼ Nivel Inferior</div>
+            ${renderDropZoneHTML(act, st, 2, "min-height:76px;")}
+            ${renderDropZoneHTML(act, st, 3, "min-height:76px;")}
+          </div>`;
+      }
+
+      return `
+        <div class="diag-bank">
+          <div class="word-bank-title">Piezas disponibles (arrastrá al esquema o hacé clic para seleccionar y clic en el hueco):</div>
+          ${chipsHTML}
+        </div>
+        <div class="diag-canvas">
+          ${boardHTML}
+        </div>
+      `;
+    }
+
+    function clickDiagChip(chipIdx) {
+      const act = activeQuizList[currentQuizIdx];
+      const st = quizStates[act.uid];
+      if (!st || st.checked) return;
+
+      st.selectedChip = st.selectedChip === chipIdx ? null : chipIdx;
+      renderQuizHeaderAndStage();
+    }
+
+    function clickDropZone(zoneIdx) {
+      const act = activeQuizList[currentQuizIdx];
+      const st = quizStates[act.uid];
+      if (!st || st.checked) return;
+
+      if (st.selectedChip !== null) {
+        // Quitar ese chip si estaba en otra zona
+        st.slots = st.slots.map((v) => (v === st.selectedChip ? null : v));
+        st.slots[zoneIdx] = st.selectedChip;
+        st.selectedChip = null;
+      } else if (st.slots[zoneIdx] !== null) {
+        st.slots[zoneIdx] = null;
+      } else {
+        // Si no había chip seleccionado y hace clic en hueco vacío, auto-selecciona el primer chip libre si quiere rapidez
+        const usedSet = new Set(st.slots.filter((v) => v !== null));
+        const firstFree = st.bank.findIndex((_, idx) => !usedSet.has(idx));
+        if (firstFree !== -1) {
+          st.selectedChip = firstFree;
+        }
+      }
+      renderQuizHeaderAndStage();
+    }
+
+    function dragStartChip(ev, chipIdx) {
+      ev.dataTransfer.setData("text/plain", String(chipIdx));
+      ev.dataTransfer.effectAllowed = "move";
+    }
+
+    function allowZoneDrop(ev) {
+      ev.preventDefault();
+      ev.currentTarget.classList.add("drag-over");
+    }
+
+    function leaveZoneDrop(ev) {
+      ev.currentTarget.classList.remove("drag-over");
+    }
+
+    function dropOnZone(ev, zoneIdx) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove("drag-over");
+      const raw = ev.dataTransfer.getData("text/plain");
+      const chipIdx = Number(raw);
+      if (Number.isNaN(chipIdx)) return;
+
+      const act = activeQuizList[currentQuizIdx];
+      const st = quizStates[act.uid];
+      if (!st || st.checked) return;
+
+      st.slots = st.slots.map((v) => (v === chipIdx ? null : v));
+      st.slots[zoneIdx] = chipIdx;
+      st.selectedChip = null;
+      renderQuizHeaderAndStage();
+    }
+
+    // -------------------------------------------------------------------------
+    // EVALUACIÓN / FEEDBACK POR EJERCICIO Y RESUMEN DE RONDA
+    // -------------------------------------------------------------------------
+    function evaluateActivity(act, st) {
+      if (st.checked) return;
+      let score = 0;
+
+      if (act.type === "fill_blanks") {
+        const expected = act.segments.filter((s) => typeof s === "object").map((s) => s.answer);
+        expected.forEach((ans, idx) => {
+          const bIdx = st.slots[idx];
+          if (bIdx !== null && st.bank[bIdx] === ans) score++;
+        });
+        st.totalParts = expected.length;
+      } else if (act.type === "concept_match") {
+        act.items.forEach((item, idx) => {
+          if (st.selected[idx] === item.answer) score++;
+        });
+        st.totalParts = act.items.length;
+      } else if (act.type === "arrow_connect") {
+        act.pairs.forEach((_, lIdx) => {
+          const rPos = st.links[lIdx];
+          if (rPos !== undefined && st.rightOrder[rPos] === lIdx) score++;
+        });
+        st.totalParts = act.pairs.length;
+      } else if (act.type === "diagram_drop") {
+        act.zones.forEach((z, zIdx) => {
+          const cIdx = st.slots[zIdx];
+          if (cIdx !== null && st.bank[cIdx] === z.answer) score++;
+        });
+        st.totalParts = act.zones.length;
+      }
+
+      st.scoreParts = score;
+      st.isPerfect = score === st.totalParts;
+      st.checked = true;
+    }
+
+    function checkCurrentQuizActivity() {
+      const act = activeQuizList[currentQuizIdx];
+      if (!act) return;
+      const st = quizStates[act.uid];
+      evaluateActivity(act, st);
+      renderQuizHeaderAndStage();
+    }
+
+    function renderQuizFeedbackBlock(act, st, qRef) {
+      const title = st.isPerfect
+        ? `🎉 ¡Excelente! Respuesta impecable (${st.scoreParts}/${st.totalParts})`
+        : `📌 Revisá los detalles marcados (${st.scoreParts} de ${st.totalParts} aciertos parciales)`;
+
+      const svgToggle = qRef && qRef.hasGraph
+        ? `
+          <details class="model-answer-details" style="margin-top:0.75rem;">
+            <summary>📐 Ver esquema vectorial completo de referencia (${escapeHTML(qRef.diagramTitle)})</summary>
+            <div class="diagram-wrapper" style="margin: 0.5rem 0.85rem 0.85rem;">
+              ${getDiagramSVG(qRef.diagramKey, "quizfb-" + act.uid)}
+            </div>
+          </details>`
+        : "";
+
+      return `
+        <div class="quiz-feedback ${st.isPerfect ? "fb-ok" : "fb-bad"}">
+          <h4>${title}</h4>
+          <p><strong>Por qué es correcta:</strong> ${escapeHTML(act.explanation)}</p>
+          ${svgToggle}
+        </div>
+      `;
+    }
+
+    function finishAndShowQuizSummary() {
+      if (activeQuizList.length === 0) return;
+
+      // Evaluar todas las actividades pendientes de la ronda actual
+      activeQuizList.forEach((act) => {
+        const st = quizStates[act.uid];
+        if (st && !st.checked) {
+          evaluateActivity(act, st);
+        }
+      });
+
+      renderQuizHeaderAndStage();
+
+      let perfectCount = 0;
+      let totalSubEarned = 0;
+      let totalSubMax = 0;
+      const toReinforce = [];
+
+      activeQuizList.forEach((act) => {
+        const st = quizStates[act.uid];
+        totalSubEarned += st.scoreParts;
+        totalSubMax += st.totalParts;
+        if (st.isPerfect) {
+          perfectCount++;
+        } else {
+          toReinforce.push({ act, st, qRef: getQuestionById(act.questionId) });
+        }
+      });
+
+      const pctSub = totalSubMax > 0 ? Math.round((totalSubEarned / totalSubMax) * 100) : 0;
+      const summaryEl = document.getElementById("quiz-summary-container");
+
+      const reinforceHTML = toReinforce.length === 0
+        ? `
+          <div class="info-box concepts-box" style="margin-top:0.75rem;">
+            <h4>🏆 ¡Dominio total de la ronda!</h4>
+            <p style="font-size:0.92rem; color:var(--text-primary);">Respondiste sin errores todos los ítems de esta ronda. Podés probar una nueva mezcla o pasar al Modo Simulacro cronometrado.</p>
+          </div>`
+        : `
+          <h4 style="font-size:1rem; margin-bottom:0.5rem; color:var(--text-primary);">
+            🎯 Puntos a reforzar (${toReinforce.length} ${toReinforce.length === 1 ? "tema" : "temas"}):
+          </h4>
+          <div class="reinforce-list">
+            ${toReinforce
+              .map(
+                ({ act, st, qRef }) => `
+                <div class="reinforce-item">
+                  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; margin-bottom:0.35rem;">
+                    <strong style="color:var(--text-primary);">Pregunta #${act.questionId}: ${escapeHTML(qRef ? qRef.title : act.title)}</strong>
+                    <span class="badge badge-unit">${st.scoreParts}/${st.totalParts} ítems correctos</span>
+                  </div>
+                  <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:0.45rem;">
+                    <strong>Síntesis clave:</strong> ${escapeHTML(act.explanation)}
+                  </p>
+                  ${
+                    qRef
+                      ? `<details class="model-answer-details">
+                          <summary>📖 Repasar respuesta completa de examen</summary>
+                          <p>${escapeHTML(qRef.answer)}</p>
+                        </details>`
+                      : ""
+                  }
+                </div>`
+              )
+              .join("")}
+          </div>`;
+
+      const retryMissedBtn = toReinforce.length > 0
+        ? `<button type="button" class="btn btn-primary" onclick="practiceReinforceItems()">🎯 Practicar solo los ${toReinforce.length} temas a reforzar</button>`
+        : "";
+
+      summaryEl.innerHTML = `
+        <section class="quiz-summary-card" id="quiz-summary-box">
+          <h3 class="q-title" style="margin-bottom:0.85rem;">📊 Resumen Final de la Ronda</h3>
+
+          <div class="summary-score-banner">
+            <div>
+              <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Ejercicios 100% impecables</div>
+              <div class="summary-big-score">${perfectCount} / ${activeQuizList.length}</div>
+              <div style="font-size:0.88rem; color:var(--text-secondary);">Precisión global por sub-ítems: <strong>${totalSubEarned} de ${totalSubMax} (${pctSub}%)</strong></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+              ${retryMissedBtn}
+              <button type="button" class="btn btn-secondary" onclick="shuffleQuizRound()">🔀 Nueva ronda mezclada</button>
+            </div>
+          </div>
+
+          ${reinforceHTML}
+        </section>
+      `;
+
+      summaryEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function practiceReinforceItems() {
+      const missed = activeQuizList
+        .filter((act) => {
+          const st = quizStates[act.uid];
+          return !st || !st.isPerfect;
+        })
+        .map((act) => act.uid);
+
+      if (missed.length === 0) return;
+      customReinforceUIDs = missed;
+      quizScope = "reinforce";
+      quizTypeFilter = "todas";
+      buildQuizRound(true);
+      document.getElementById("view-quiz").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function initQuiz() {
+      buildQuizRound(false);
+      window.addEventListener("resize", () => {
+        requestAnimationFrame(() => drawActiveArrowLines());
+      });
+    }
     document.addEventListener("DOMContentLoaded", () => {
       initTheme();
       updateTimerUI();
       generateExam();
       renderUnitFilters();
       renderRepaso();
+      initQuiz();
     });
   </script>
 </body>
